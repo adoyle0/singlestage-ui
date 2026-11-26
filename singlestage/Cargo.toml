@@ -14,13 +14,18 @@ categories.workspace = true
 
 [dependencies]
 leptos = { workspace = true }
-leptos_meta = { workspace = true }
-leptos_router = { workspace = true }
+leptos_meta = { workspace = true, optional = true }
+leptos_router = { workspace = true, optional = true }
 reactive_stores = { workspace = true, optional = true }
 serde = { workspace = true, optional = true }
 singlestage_macro = { workspace = true, optional = true }
-uuid = { workspace = true, features = ["v4", "js"] }
-web-sys = { workspace = true, features = ["DomRect", "Element"] }
+uuid = { workspace = true, default-features = false, features = [
+  "v4",
+  "js",
+], optional = true }
+web-sys = { workspace = true, default-features = false, features = [
+  "MediaQueryList",
+], optional = true }
 
 [build-dependencies]
 rayon = { workspace = true }
@@ -100,44 +105,44 @@ button = []
 button_group = []
 card = []
 carousel = []
-checkbox = []
-collapsible = []
+checkbox = ["dep:uuid"]
+collapsible = ["popover"]
 context_menu = ["popover"]
-dialog = []
+dialog = ["popover"]
 dropdown = ["popover"]
 empty = []
 icon = ["macro"]
-field = []
-input = []
+field = ["dep:uuid"]
+input = ["dep:uuid"]
 input_group = []
 item = []
 kbd = []
 macro = ["dep:singlestage_macro"]
 label = []
-link = []
+link = ["dep:leptos_router"]
 pagination = []
-popover = ["button"]
+popover = ["button", "dep:uuid", "dep:web-sys"]
 progress = []
 radio = ["checkbox"]
 scroll_area = []
-select = []
+select = ["dep:uuid"]
 separator = []
-sheet = ["button"]
+sheet = ["popover"]
 sidebar = ["sheet"]
 skeleton = []
-slider = []
+slider = ["dep:uuid"]
 spinner = []
-style_luma = ["theme_provider"]
-style_lyra = ["theme_provider"]
-style_maia = ["theme_provider"]
-style_mira = ["theme_provider"]
-style_nova = ["theme_provider"]
-style_sera = ["theme_provider"]
-style_vega = ["theme_provider"]
+style_luma = ["theme_provider", "dep:leptos_meta"]
+style_lyra = ["theme_provider", "dep:leptos_meta"]
+style_maia = ["theme_provider", "dep:leptos_meta"]
+style_mira = ["theme_provider", "dep:leptos_meta"]
+style_nova = ["theme_provider", "dep:leptos_meta"]
+style_sera = ["theme_provider", "dep:leptos_meta"]
+style_vega = ["theme_provider", "dep:leptos_meta"]
 switch = ["checkbox"]
 table = []
 tabs = []
-textarea = []
+textarea = ["dep:uuid"]
 theme_provider = ["style_vega"]
 toggle = []
-tooltip = []
+tooltip = ["popover"]

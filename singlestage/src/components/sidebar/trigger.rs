@@ -1,5 +1,8 @@
-use crate::{Button, sidebar::*};
-use leptos::prelude::*;
+#[cfg(feature = "tooltip")]
+use crate::tooltip::*;
+
+use crate::{Button, primitives::*};
+use leptos::{context::Provider, prelude::*};
 
 /// A Button wrapper that toggles showing/hiding of the sidebar.
 #[component]
@@ -111,72 +114,27 @@ pub fn SidebarTrigger(
     #[prop(optional, into)]
     translate: MaybeProp<String>,
 ) -> impl IntoView {
-    let sidebar = expect_context::<SidebarContext>();
-
-    let global_attrs_1 = view! {
-        <{..}
-            accesskey=move || accesskey.get()
-            autocapitalize=move || autocapitalize.get()
-            autofocus=move || autofocus.get()
-            class=move || class.get()
-            contenteditable=move || contenteditable.get()
-            dir=move || dir.get()
-            draggable=move || draggable.get()
-            enterkeyhint=move || enterkeyhint.get()
-            exportparts=move || exportparts.get()
-            hidden=move || hidden.get()
-            id=move || id.get()
-            inert=move || inert.get()
-            inputmode=move || inputmode.get()
-            is=move || is.get()
-            itemid=move || itemid.get()
-        />
-    };
-
-    let global_attrs_2 = view! {
-        <{..}
-            itemprop=move || itemprop.get()
-            itemref=move || itemref.get()
-            itemscope=move || itemscope.get()
-            itemtype=move || itemtype.get()
-            lang=move || lang.get()
-            nonce=move || nonce.get()
-            part=move || part.get()
-            popover=move || popover.get()
-            role=move || role.get()
-            slot=move || slot.get()
-            spellcheck=move || spellcheck.get()
-            style=move || style.get()
-            tabindex=move || tabindex.get()
-            title=move || title.get()
-            translate=move || translate.get()
-        />
-    };
+    let sidebar = expect_context::<PopoverContext>();
 
     if let Some(children) = children {
-        return view! {
-            <div
-                on:click=move |_| { sidebar.open.set(!sidebar.open.get_untracked()) }
-
-                {..global_attrs_1}
-                {..global_attrs_2}
-            >
-
-                {children()}
-            </div>
-        }
-        .into_any();
+        return view! { <TriggerPrimitive trigger_type=TriggerType::Dialog>{children()}</TriggerPrimitive> }.into_any();
     }
 
-    view! {
+    let button = view! {
         <Button
-            on:click=move |_| sidebar.open.set(!sidebar.open.get_untracked())
+            aria_controls=sidebar.target_id
+            command="toggle-popover"
+            commandfor=sidebar.target_id
+            on:click=move |ev| {
+                ev.prevent_default();
+                sidebar.open.set(!sidebar.open.get_untracked());
+            }
+            popovertarget=sidebar.target_id
             size="sm-icon"
             variant="ghost"
         >
-            <Show
-                when=move || sidebar.side.get().as_str() == "right"
-                fallback=|| {
+            {move || match sidebar.side.get().as_str() {
+                "left" => {
                     view! {
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -193,24 +151,42 @@ pub fn SidebarTrigger(
                             <path d="M9 3v18" />
                         </svg>
                     }
+                        .into_any()
                 }
-            >
-                <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                >
-                    <rect width="18" height="18" x="3" y="3" rx="2" />
-                    <path d="M15 3v18" />
-                </svg>
-            </Show>
+                &_ => {
+                    view! {
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <rect width="18" height="18" x="3" y="3" rx="2" />
+                            <path d="M15 3v18" />
+                        </svg>
+                    }
+                        .into_any()
+                }
+            }}
         </Button>
+    };
+
+    #[cfg(feature = "tooltip")]
+    return view! {
+        <Tooltip>
+            <TooltipTrigger>{button}</TooltipTrigger>
+            <TooltipContent side="bottom">
+                <p>"Toggle Sidebar"</p>
+            </TooltipContent>
+        </Tooltip>
     }
-    .into_any()
+    .into_any();
+
+    #[cfg(not(feature = "tooltip"))]
+    return view! { {button} }.into_any();
 }

@@ -1,4 +1,4 @@
-use crate::{Button, Reactive, SheetClose, SheetContext};
+use crate::{Button, Reactive, SheetClose, primitives::*};
 use leptos::prelude::*;
 
 /// Contains the main content section of a sheet.
@@ -121,11 +121,11 @@ pub fn SheetContent(
     #[prop(optional, into)]
     translate: MaybeProp<String>,
 ) -> impl IntoView {
-    let sheet_context = expect_context::<SheetContext>();
-    let overlay_ref = NodeRef::<leptos::html::Dialog>::new();
+    let sheet_context = expect_context::<PopoverContext>();
+    let sheet_ref = NodeRef::<leptos::html::Dialog>::new();
 
     Effect::new(move || {
-        if let Some(overlay) = overlay_ref.get() {
+        if let Some(overlay) = sheet_ref.get() {
             match sheet_context.open.get() {
                 true => {
                     let _ = overlay.show_modal();
@@ -148,7 +148,6 @@ pub fn SheetContent(
             enterkeyhint=move || enterkeyhint.get()
             exportparts=move || exportparts.get()
             hidden=move || hidden.get()
-            id=move || id.get()
             inert=move || inert.get()
             inputmode=move || inputmode.get()
             is=move || is.get()
@@ -179,14 +178,26 @@ pub fn SheetContent(
     view! {
         <dialog
             class="singlestage-sheet-overlay"
-            id={
-                let content_id = id.get().unwrap_or(uuid::Uuid::new_v4().to_string());
-                sheet_context.content_id.set(content_id.clone());
-                content_id
+            closedby=move || { if sheet_context.modal.get() { "closerequest" } else { "any" } }
+            node_ref=sheet_ref
+            on:close=move |_| {
+                sheet_context.open.set(false);
             }
-            node_ref=overlay_ref
-            closedby="any"
+            id={
+                let target_id = sheet_context.target_id.get_untracked();
+                if !target_id.is_empty() {
+                    Some(target_id)
+                } else if let Some(id) = id.get_untracked() {
+                    sheet_context.target_id.set(id.clone());
+                    Some(id)
+                } else {
+                    let id = uuid::Uuid::new_v4();
+                    sheet_context.target_id.set(id.to_string());
+                    Some(id.to_string())
+                }
+            }
         >
+
             <aside
                 class=move || {
                     format!(
@@ -205,28 +216,33 @@ pub fn SheetContent(
                 {..global_attrs_2}
             >
                 {children()}
-                <Show when=move || show_close_button.get().unwrap_or_default()>
-                    <SheetClose>
-                        <Button variant="ghost" class="singlestage-sheet-close" size="icon-sm">
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="24"
-                                height="24"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                class="lucide lucide-x-icon lucide-x"
-                            >
-                                <path d="M18 6 6 18" />
-                                <path d="m6 6 12 12" />
-                            </svg>
-                            <span class="sr-only">"Close"</span>
-                        </Button>
-                    </SheetClose>
-                </Show>
+                {if show_close_button.get().unwrap_or_default() {
+                    view! {
+                        <SheetClose>
+                            <Button variant="ghost" class="singlestage-sheet-close" size="icon-sm">
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24"
+                                    height="24"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    class="lucide lucide-x-icon lucide-x"
+                                >
+                                    <path d="M18 6 6 18" />
+                                    <path d="m6 6 12 12" />
+                                </svg>
+                                <span class="sr-only">"Close"</span>
+                            </Button>
+                        </SheetClose>
+                    }
+                        .into_any()
+                } else {
+                    "".into_any()
+                }}
             </aside>
         </dialog>
     }

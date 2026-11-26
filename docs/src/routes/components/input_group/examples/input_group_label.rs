@@ -17,8 +17,8 @@ pub fn InputGroupLabelExample() -> impl IntoView {
                     <Label label_for="email-2" class="text-(--foreground)">
                         "Email"
                     </Label>
-                    <Tooltip class="ml-auto">
-                        <TooltipTrigger>
+                    <Tooltip>
+                        <TooltipTrigger class="ml-auto">
                             <Button
                                 variant="ghost"
                                 aria_label="Help"

@@ -1,4 +1,4 @@
-use super::DialogContext;
+use crate::primitives::*;
 use leptos::prelude::*;
 
 /// Contains the dialog title and a description to be rendered in the open dialog.
@@ -111,7 +111,7 @@ pub fn DialogHeaderPrimitive(
     #[prop(optional, into)]
     translate: MaybeProp<String>,
 ) -> impl IntoView {
-    let dialog = expect_context::<DialogContext>();
+    let dialog = expect_context::<PopoverContext>();
 
     let global_attrs_1 = view! {
         <{..}
@@ -157,7 +157,7 @@ pub fn DialogHeaderPrimitive(
             class=move || {
                 format!(
                     "{} {}",
-                    match dialog.alert {
+                    match dialog.modal.get_untracked() {
                         true => "singlestage-alert-dialog-header",
                         false => "singlestage-dialog-header",
                     },

@@ -157,10 +157,13 @@ attrs = []
 
 [[references]]
 name = "SidebarProvider"
-description = "Takes in initial state and provides SidebarContext to its children."
+description = """A Sidebar container that takes in initial state and provides SidebarContext to \
+its children."""
 attrs = [
   { attr = "is_mobile", attr_type = "bool", default = "false", description = """Reactive signal \
     coupled to the sidebar's mobile state.""" },
+  { attr = "modal", attr_type = "bool", default = "true", description = """Disables changing to \
+    a Sheet on small screens when true.""" },
   { attr = "open", attr_type = "bool", default = "true", description = """Reactive signal \
     coupled to the sidebar's open state.""" },
   { attr = "side", attr_type = "String", default = """"left"""", description = """Reactive signal \

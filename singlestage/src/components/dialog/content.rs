@@ -158,6 +158,7 @@ pub fn DialogContent(
 
     view! {
         <DialogContentPrimitive
+            alert=false
             class
             close_button
 

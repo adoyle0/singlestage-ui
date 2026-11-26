@@ -1,6 +1,7 @@
 @layer components {
   .singlestage-select-wrapper {
-    @apply relative
+    @apply inline-flex
+    relative
     w-fit;
 
     &:has(.singlestage-select:disabled) {

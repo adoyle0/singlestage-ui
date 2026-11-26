@@ -255,7 +255,7 @@ pub fn LabelPrimitive(
                 LabelPrimitiveType::MenuLabel => {
                     let label_id = id.get().unwrap_or(uuid::Uuid::new_v4().to_string());
                     #[cfg(feature = "popover")]
-                    if let Some(group) = use_context::<PopoverMenuGroupContext>() {
+                    if let Some(group) = use_context::<MenuGroupContext>() {
                         group.heading_id.set(label_id.clone());
                     }
                     Some(label_id.to_owned())

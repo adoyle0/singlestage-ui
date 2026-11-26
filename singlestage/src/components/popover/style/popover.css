@@ -80,20 +80,13 @@
     overflow: hidden;
   }
 
-  /* Context menus need to be fixed or they won't spawn in the right place */
-  .singlestage-context-menu {
-    .singlestage-popover {
-      position: fixed;
-    }
-  }
-
   /* Dropdown/generic stuff */
   .singlestage-popover {
     inset: unset;
     margin: 0;
     overflow: hidden;
     position-try-fallbacks: flip-block, flip-inline;
-    position: absolute;
+    position: fixed;
 
     &:not(&:popover-open) {
       display: none;

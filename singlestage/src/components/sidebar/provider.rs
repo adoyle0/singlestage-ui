@@ -1,8 +1,16 @@
 use super::*;
-use crate::Reactive;
+use crate::{Reactive, primitives::*};
 use leptos::{context::Provider, prelude::*};
 
-/// Takes in initial state and provides SidebarContext to its children.
+#[derive(Clone)]
+pub struct SidebarContext {
+    pub is_mobile: Reactive<bool>,
+    pub modal: Reactive<bool>,
+    pub open: Reactive<bool>,
+    pub side: Reactive<String>,
+}
+
+/// A Sidebar container that takes in initial state and provides SidebarContext to its children.
 #[component]
 pub fn SidebarProvider(
     children: Children,
@@ -10,6 +18,9 @@ pub fn SidebarProvider(
     /// Reactive signal coupled to the sidebar's mobile state.
     #[prop(optional, into)]
     is_mobile: Reactive<bool>,
+    /// Disables changing to a Sheet on small screens when true
+    #[prop(optional, into)]
+    modal: Reactive<bool>,
     /// Reactive signal coupled to the sidebar's open state.
     #[prop(optional, into, default = Reactive::from(true))]
     open: Reactive<bool>,
@@ -122,11 +133,21 @@ pub fn SidebarProvider(
     #[prop(optional, into)]
     translate: MaybeProp<String>,
 ) -> impl IntoView {
-    let context = SidebarContext {
+    let context = PopoverContext {
+        is_mobile,
+        modal,
         open,
         side,
-        is_mobile,
+        ..Default::default()
     };
+
+    let sidebar_context = SidebarContext {
+        is_mobile,
+        modal,
+        open,
+        side,
+    };
+    provide_context(sidebar_context);
 
     let global_attrs_1 = view! {
         <{..}

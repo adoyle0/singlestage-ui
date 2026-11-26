@@ -3,18 +3,19 @@ use leptos::prelude::*;
 use singlestage::*;
 
 #[component]
-pub fn AppSidebar(#[prop(optional, into)] side: MaybeProp<String>) -> impl IntoView {
+pub fn AppSidebar() -> impl IntoView {
+    let sidebar = expect_context::<SidebarContext>();
+
+    let on_click = move |_| {
+        if sidebar.is_mobile.get_untracked() {
+            sidebar.open.set(false);
+        }
+    };
+
     view! {
-        <Sidebar class="inset-shadow-sm" side>
+        <Sidebar class="inset-shadow-sm" id="singlestage-sidebar">
             <SidebarHeader>
-                <a
-                    href="/"
-                    on:click=move |_| {
-                        if let Some(sheet) = use_context::<SheetContext>() {
-                            sheet.open.set(false)
-                        }
-                    }
-                >
+                <Link as_child=true href="/" on:click=on_click>
                     <div class="flex m-2">
                         <div class="flex justify-center items-center max-h-12 rounded-md shadow-sm bg-(--primary) text-(--primary-foreground) min-w-12 max-w-12 min-h-12">
                             <svg
@@ -39,7 +40,7 @@ pub fn AppSidebar(#[prop(optional, into)] side: MaybeProp<String>) -> impl IntoV
                             <p class="text-sm text-center">"v"{env!("CARGO_PKG_VERSION")}</p>
                         </div>
                     </div>
-                </a>
+                </Link>
             </SidebarHeader>
             <SidebarContent>
                 <SidebarGroup>
@@ -103,16 +104,12 @@ pub fn AppSidebar(#[prop(optional, into)] side: MaybeProp<String>) -> impl IntoV
             <SidebarSeparator />
             <SidebarFooter>
                 <Link
-                    render_as="button"
-                    variant="secondary"
                     class="kofi-btn w-full"
                     href="https://ko-fi.com/K3K41INGJM"
-                    on:click=move |_| {
-                        if let Some(sheet) = use_context::<SheetContext>() {
-                            sheet.open.set(false)
-                        }
-                    }
+                    on:click=on_click
+                    render_as="button"
                     target="_blank"
+                    variant="secondary"
                 >
                     <img src="/kofi_symbol.svg" />
                     "Buy me a coffee"

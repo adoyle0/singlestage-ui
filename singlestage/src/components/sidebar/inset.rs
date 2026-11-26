@@ -151,13 +151,13 @@ pub fn SidebarInset(
         />
     };
     view! {
-        <main
+        <div
             class=move || format!("singlestage-sidebar-inset {}", class.get().unwrap_or_default())
 
             {..global_attrs_1}
             {..global_attrs_2}
         >
             {children()}
-        </main>
+        </div>
     }
 }

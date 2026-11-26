@@ -3,5 +3,5 @@ use leptos::prelude::*;
 
 #[component]
 pub fn PopoverTrigger(children: Children) -> impl IntoView {
-    view! { <TriggerPrimitive>{children()}</TriggerPrimitive> }
+    view! { <TriggerPrimitive trigger_type=TriggerType::Popover>{children()}</TriggerPrimitive> }
 }

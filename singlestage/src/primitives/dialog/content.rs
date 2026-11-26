@@ -1,16 +1,15 @@
 #[cfg(feature = "button")]
-use crate::Button;
+use crate::{Button, DialogClose};
 
-use super::DialogContext;
+use crate::primitives::*;
 use leptos::{context::Provider, prelude::*};
-
-#[derive(Clone)]
-pub(crate) struct DialogCloseContext {}
 
 /// Contains content to be rendered in the main body of the dialog.
 #[component]
 pub fn DialogContentPrimitive(
     children: Children,
+
+    #[prop(optional, into)] alert: bool,
 
     /// Toggles whether or not a close button should appear in the top right corner of the dialog.
     ///
@@ -128,7 +127,7 @@ pub fn DialogContentPrimitive(
     #[prop(optional, into)]
     translate: MaybeProp<String>,
 ) -> impl IntoView {
-    let dialog_context = expect_context::<DialogContext>();
+    let dialog_context = expect_context::<PopoverContext>();
     let dialog_ref = NodeRef::<leptos::html::Dialog>::new();
 
     Effect::new(move || {
@@ -188,11 +187,11 @@ pub fn DialogContentPrimitive(
             class=move || {
                 format!(
                     "{}{} {}",
-                    match dialog_context.alert {
+                    match alert {
                         true => "singlestage-alert-dialog-overlay",
                         false => "singlestage-dialog-overlay",
                     },
-                    if dialog_context.alert {
+                    if alert {
                         match size.get().unwrap_or_default().as_str() {
                             "sm" => " singlestage-alert-dialog-size-sm",
                             _ => " singlestage-alert-dialog-size-default",
@@ -203,16 +202,27 @@ pub fn DialogContentPrimitive(
                     class.get().unwrap_or_default(),
                 )
             }
+            closedby=move || {
+                if alert || dialog_context.modal.get() { "closerequest" } else { "any" }
+            }
             node_ref=dialog_ref
-            closedby={match dialog_context.alert {
-                true => "closerequest",
-                false => "any",
+            on:close=move |_| {
+                if dialog_context.modal.get_untracked() {
+                    dialog_context.open.set(false);
+                }
+            }
+            id={if dialog_context.target_id.get_untracked().is_empty() {
+                let id = id.get_untracked().unwrap_or(uuid::Uuid::new_v4().to_string());
+                dialog_context.target_id.set(id.clone());
+                Some(id)
+            } else {
+                id.get_untracked()
             }}
 
             {..global_attrs_1}
             {..global_attrs_2}
         >
-            <div class={if dialog_context.alert {
+            <div class={if alert {
                 "singlestage-alert-dialog-content"
             } else {
                 "singlestage-dialog-content"
@@ -220,10 +230,11 @@ pub fn DialogContentPrimitive(
                 {children()}
                 {move || {
                     #[cfg(feature = "button")]
-                    return view! {
-                        <Show when=move || close_button.get().unwrap_or(!dialog_context.alert)>
-                            <Provider value=DialogCloseContext {}>
+                    if close_button.get().unwrap_or(!alert) {
+                        return view! {
+                            <DialogClose>
                                 <Button
+                                    button_type="button"
                                     class="singlestage-dialog-close"
                                     variant="ghost"
                                     size="icon-sm"
@@ -245,11 +256,12 @@ pub fn DialogContentPrimitive(
                                     </svg>
                                     <span class="sr-only">"Close"</span>
                                 </Button>
-                            </Provider>
-                        </Show>
+                            </DialogClose>
+                        }
+                            .into_any();
+                    } else {
+                        "".into_any()
                     }
-                        .into_any();
-                    #[cfg(not(feature = "button"))] return view! {}.into_any();
                 }}
             </div>
         </dialog>

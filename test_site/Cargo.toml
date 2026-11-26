@@ -9,23 +9,77 @@ console_error_panic_hook = "*"
 console_log = "*"
 http = "*"
 icondata = "*"
-leptos = { version = "*", features = ["nightly"] }
+leptos = { version = "*" }
 leptos_axum = { version = "*" }
 leptos_meta = { version = "*" }
-leptos_router = { version = "*", features = ["nightly"] }
+leptos_router = { version = "*" }
 log = "*"
 serde = { version = "*", features = ["derive"] }
 serde_json = "*"
 simple_logger = "*"
-singlestage = { path = "../singlestage", features = ["nightly"] }
+singlestage = { path = "../singlestage", default-features = false, features = [
+  "accordion",
+  "alert",
+  "alert_dialog",
+  "aspect_ratio",
+  "avatar",
+  "badge",
+  "breadcrumb",
+  "button",
+  "button_group",
+  "card",
+  "carousel",
+  "checkbox",
+  "collapsible",
+  "context_menu",
+  "dialog",
+  "dropdown",
+  "empty",
+  "icon",
+  "field",
+  "input",
+  "input_group",
+  "item",
+  "kbd",
+  "label",
+  "link",
+  "pagination",
+  "popover",
+  "progress",
+  "radio",
+  "scroll_area",
+  "select",
+  "separator",
+  "sheet",
+  "sidebar",
+  "skeleton",
+  "slider",
+  "spinner",
+  "style_luma",
+  "style_lyra",
+  "style_maia",
+  "style_mira",
+  "style_nova",
+  "style_sera",
+  "style_vega",
+  "switch",
+  "table",
+  "tabs",
+  "textarea",
+  "theme_provider",
+  "toggle",
+  "tooltip",
+] }
 tauri = "*"
 tauri-build = "*"
 tauri-plugin-log = "*"
-tauri-plugin-opener = "*"
-thiserror = "*"
-tokio = "*"
+tokio = { version = "*", features = ["rt-multi-thread"] }
 tower = "*"
-tower-http = "*"
+tower-http = { version = "*", features = [
+  "compression-full",
+  "cors",
+  "decompression-full",
+] }
 wasm-bindgen = "*"
 wasm-bindgen-test = "*"
 web-sys = { version = "*", features = [

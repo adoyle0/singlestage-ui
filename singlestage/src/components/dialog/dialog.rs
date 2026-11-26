@@ -5,6 +5,7 @@ use leptos::prelude::*;
 #[component]
 pub fn Dialog(
     children: Children,
+    #[prop(optional, into)] modal: Reactive<bool>,
 
     /// Reactive signal that can remotely control the open state of the popover **but is not
     /// coupled to the actual open state of the popover**
@@ -158,7 +159,7 @@ pub fn Dialog(
 
     view! {
         <DialogPrimitive
-            alert=false
+            modal
             open
 
             {..global_attrs_1}

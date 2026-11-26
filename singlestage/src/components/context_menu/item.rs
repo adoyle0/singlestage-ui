@@ -24,12 +24,6 @@ pub fn ContextMenuItem(
     #[prop(optional, into)]
     variant: MaybeProp<String>,
 
-    // LI ATTRIBRUTES
-    //
-    /// The current ordinal value of the item.
-    #[prop(optional, into)]
-    value: MaybeProp<String>,
-
     // GLOBAL ATTRIBUTES
     //
     /// A space separated list of keys to focus this element. The first key available on the user's
@@ -182,7 +176,6 @@ pub fn ContextMenuItem(
             id
             inset
             variant
-            value
 
             {..global_attrs_1}
             {..global_attrs_2}

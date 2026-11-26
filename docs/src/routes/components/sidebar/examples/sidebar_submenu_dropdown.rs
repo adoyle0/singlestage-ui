@@ -260,7 +260,7 @@ fn AppSidebar() -> impl IntoView {
                                             key=|item| item.title.clone()
                                             let(item)
                                         >
-                                            <DropdownMenuItem as_child=true>
+                                            <DropdownMenuItem>
                                                 <Link href={item.url}>{item.title}</Link>
                                             </DropdownMenuItem>
                                         </For>
@@ -286,22 +286,14 @@ pub fn SidebarSubmenuDropdownExample() -> impl IntoView {
     let is_mobile = RwSignal::new(false);
 
     view! {
-        <SidebarProvider is_mobile>
+        <SidebarProvider class="h-[700px]" is_mobile modal=true>
             <AppSidebar />
             <SidebarInset>
-                <header class="flex h-16 shrink-0 items-center gap-2 border-b px-2">
+                <header class="flex sticky bg-(--background) h-16 shrink-0 items-center gap-2 border-b px-2">
                     <SidebarTrigger />
                     <Separator orientation="vertical" class="mr-2 h-4" />
                     <Breadcrumb>
                         <BreadcrumbList>
-                            <Show when=move || !is_mobile.get()>
-                                <BreadcrumbItem>
-                                    <BreadcrumbLink>
-                                        <Link>"Build Your Application"</Link>
-                                    </BreadcrumbLink>
-                                </BreadcrumbItem>
-                                <BreadcrumbSeparator />
-                            </Show>
                             <BreadcrumbItem>
                                 <BreadcrumbPage>"Data Fetching"</BreadcrumbPage>
                             </BreadcrumbItem>
@@ -314,7 +306,7 @@ pub fn SidebarSubmenuDropdownExample() -> impl IntoView {
                         <Skeleton class="aspect-video" />
                         <Skeleton class="aspect-video" />
                     </div>
-                    <Skeleton class="flex-1 md:min-h-min" />
+                    {(0..7).into_iter().map(|_| view! { <Skeleton class="h-24" /> }).collect_view()}
                 </div>
             </SidebarInset>
         </SidebarProvider>

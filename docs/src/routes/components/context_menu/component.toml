@@ -83,8 +83,6 @@ name = "ContextMenuCheckboxItem"
 description = "A checkbox item for context menus."
 extra = """Implements <a class="singlestage-link" \
 href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes">global</a> \
-and <a class="singlestage-link" \
-href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/li#attributes">li</a> \
 attributes."""
 attrs = [
   { attr = "checked", attr_type = "bool", default = "false", description = """A reactive signal \
@@ -141,8 +139,6 @@ name = "ContextMenuItem"
 description = "Contains a context menu item."
 extra = """Implements <a class="singlestage-link" \
 href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes">global</a> \
-and <a class="singlestage-link" \
-href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/li#attributes">li</a> \
 attributes."""
 attrs = [
   { attr = "as_child", attr_type = "bool", default = "false", description = """This component will \
@@ -179,8 +175,6 @@ name = "ContextMenuRadioItem"
 description = "A radio item for context menus."
 extra = """Implements <a class="singlestage-link" \
 href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes">global</a> \
-and <a class="singlestage-link" \
-href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/li#attributes">li</a> \
 attributes."""
 attrs = [
   { attr = "checked", attr_type = "bool", default = "false", description = """A reactive signal \
@@ -242,9 +236,6 @@ attrs = []
 [[references]]
 name = "ContextMenuSub"
 description = "Contains all the parts of a sub menu."
-extra = """Implements <a class="singlestage-link" \
-href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes">global</a> \
-attributes."""
 attrs = [
   { attr = "open", attr_type = "bool", default = "false", description = """Reactive signal that \
     can remotely control the open state of the popover but is not coupled to the actual state of \
@@ -270,8 +261,6 @@ name = "ContextMenuSubTrigger"
 description = "A context menu item that triggers a sub menu."
 extra = """Implements <a class="singlestage-link" \
 href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes">global</a> \
-and <a class="singlestage-link" \
-href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/li#attributes">li</a> \
 attributes."""
 attrs = [
   { attr = "disabled", attr_type = "bool", default = "false", description = """Controls \

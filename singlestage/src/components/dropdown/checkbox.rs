@@ -18,17 +18,14 @@ pub fn DropdownMenuCheckboxItem(
     /// Set whether or not this element should display inset from its normal position.
     #[prop(optional, into)]
     inset: MaybeProp<bool>,
+    /// The value of the control. When specified in the HTML, corresponds to the initial value
+    #[prop(optional, into)]
+    value: MaybeProp<String>,
     /// Set the display variant of the item.
     ///
     /// Accepted values: "destructive"
     #[prop(optional, into)]
     variant: MaybeProp<String>,
-
-    // LI ATTRIBRUTES
-    //
-    /// The current ordinal value of the item.
-    #[prop(optional, into)]
-    value: MaybeProp<String>,
 
     // GLOBAL ATTRIBUTES
     //
@@ -181,8 +178,8 @@ pub fn DropdownMenuCheckboxItem(
             dismiss
             id
             inset
-            variant
             value
+            variant
 
             {..global_attrs_1}
             {..global_attrs_2}

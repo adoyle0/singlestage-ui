@@ -4,23 +4,19 @@ use crate::Checkbox;
 #[cfg(feature = "radio")]
 use crate::Radio;
 
-use super::{MenuSubContext, PopoverMenuContext};
-use crate::{Button, Reactive};
+use super::MenuSubContext;
+use crate::{Button, Reactive, primitives::*};
+use leptos::web_sys::{MouseEvent, TouchEvent};
 use leptos::{context::Provider, prelude::*};
 
 #[derive(Clone, Copy)]
 pub enum MenuItemPrimitiveType {
-    Item,
     #[cfg(feature = "checkbox")]
     Checkbox,
+    Item,
     #[cfg(feature = "radio")]
     Radio,
     SubTrigger,
-}
-
-#[derive(Clone)]
-pub(crate) struct MenuItemContext {
-    pub dismiss: Reactive<bool>,
 }
 
 #[component]
@@ -43,17 +39,14 @@ pub fn MenuItemPrimitive(
     /// Set whether or not this element should display inset from its normal position.
     #[prop(optional, into)]
     inset: MaybeProp<bool>,
+    /// The value of the control. When specified in the HTML, corresponds to the initial value
+    #[prop(optional, into)]
+    value: MaybeProp<String>,
     /// Set the display variant of the item.
     ///
     /// Accepted values: "destructive"
     #[prop(optional, into)]
     variant: MaybeProp<String>,
-
-    // LI ATTRIBRUTES
-    //
-    /// The current ordinal value of the item.
-    #[prop(into)]
-    value: MaybeProp<String>,
 
     // GLOBAL ATTRIBUTES
     //
@@ -194,8 +187,40 @@ pub fn MenuItemPrimitive(
         />
     };
 
+    let menu = expect_context::<PopoverContext>();
+
+    let on_click = move |ev: MouseEvent| match primitive_type {
+        MenuItemPrimitiveType::Item => {
+            if !dismiss.get_untracked() {
+                ev.prevent_default();
+            } else if menu.modal.get_untracked() {
+                ev.prevent_default();
+                menu.open.set(!menu.open.get_untracked());
+            }
+        }
+        #[cfg(feature = "checkbox")]
+        MenuItemPrimitiveType::Checkbox => {
+            if dismiss.get_untracked() {
+                menu.open.set(false);
+            }
+        }
+        #[cfg(feature = "radio")]
+        MenuItemPrimitiveType::Radio => {
+            if dismiss.get_untracked() {
+                menu.open.set(false);
+            }
+        }
+        MenuItemPrimitiveType::SubTrigger => {
+            let sub = expect_context::<MenuSubContext>();
+            if sub.modal.get_untracked() {
+                ev.prevent_default();
+                sub.open.set(!sub.open.get_untracked());
+            }
+        }
+    };
+
     view! {
-        <li
+        <div
             class=move || {
                 format!(
                     "{}{}{}{} {}",
@@ -220,88 +245,55 @@ pub fn MenuItemPrimitive(
                     class.get().unwrap_or_default(),
                 )
             }
-            on:click=move |_| {
-                match primitive_type {
-                    #[cfg(feature = "checkbox")]
-                    MenuItemPrimitiveType::Checkbox => {
-                        if dismiss.get() {
-                            if let Some(menu) = use_context::<PopoverMenuContext>()
-                                && !menu.modal.get()
-                            {
-                                menu.open.set(false);
-                            } else if let Some(menu) = use_context::<PopoverMenuContext>() {
-                                menu.open.set(false);
-                            }
-                        }
-                    }
-                    #[cfg(feature = "radio")]
-                    MenuItemPrimitiveType::Radio => {
-                        if dismiss.get() {
-                            if let Some(menu) = use_context::<PopoverMenuContext>()
-                                && !menu.modal.get()
-                            {
-                                menu.open.set(false);
-                            } else if let Some(menu) = use_context::<PopoverMenuContext>() {
-                                menu.open.set(false);
-                            }
-                        }
-                    }
-                    MenuItemPrimitiveType::Item => {
-                        if as_child.get().unwrap_or_default() && dismiss.get()
-                            && let Some(menu) = use_context::<PopoverMenuContext>()
-                            && !menu.modal.get()
-                        {
-                            menu.open.set(false);
-                        }
-                    }
-                    _ => {}
-                }
-            }
-
             role="menuitem"
-            value=move || value.get()
 
             {..global_attrs_1}
             {..global_attrs_2}
         >
             {match primitive_type {
                 MenuItemPrimitiveType::Item => {
-                    view! {
-                        <Provider value=MenuItemContext {
-                            dismiss,
-                        }>
-                            {if as_child.get().unwrap_or_default() {
-                                children().into_any()
-                            } else {
-                                view! {
-                                    <Button disabled id>
-                                        {children()}
-                                    </Button>
-                                }
-                                    .into_any()
-                            }}
-                        </Provider>
+                    if as_child.get().unwrap_or_default() {
+                        children().into_any()
+                    } else {
+                        view! {
+                            <Button
+                                as_child=true
+                                disabled
+                                id
+                                on:click=on_click
+                                popovertarget=menu.target_id
+                                popovertargetaction="hide"
+                            >
+                                {children()}
+                            </Button>
+                        }
+                            .into_any()
                     }
-                        .into_any()
                 }
                 MenuItemPrimitiveType::SubTrigger => {
                     let sub = expect_context::<MenuSubContext>();
-
+                    let button_id: String = {
+                        if let Some(id) = id.get_untracked() {
+                            sub.trigger_id.set(id.clone());
+                            id
+                        } else {
+                            let uuid = uuid::Uuid::new_v4();
+                            sub.trigger_id.set(uuid.to_string());
+                            uuid.to_string()
+                        }
+                    };
                     view! {
-                        <button
-                            aria_controls=move || sub.menu_id.get()
+                        <Button
+                            aria_controls=sub.target_id
                             aria_haspopup="menu"
-                            id={
-                                let trigger_id = id
-                                    .get()
-                                    .unwrap_or(uuid::Uuid::new_v4().to_string());
-                                sub.trigger_id.set(trigger_id.clone());
-                                trigger_id
-                            }
-                            popovertarget=move || sub.menu_id.get()
+                            as_child=true
+                            button_type="button"
+                            disabled
+                            style:anchor-name=format!("--{}", &button_id)
+                            id=button_id.to_owned()
+                            on:click=on_click
+                            popovertarget=sub.target_id
                             popovertargetaction="toggle"
-                            style:anchor-name=move || format!("--{}", sub.trigger_id.get())
-                            type="button"
                         >
 
                             {children()}
@@ -319,12 +311,13 @@ pub fn MenuItemPrimitive(
                             >
                                 <path d="m9 18 6-6-6-6" />
                             </svg>
-                        </button>
+                        </Button>
                     }
                         .into_any()
                 }
                 #[cfg(feature = "checkbox")]
                 MenuItemPrimitiveType::Checkbox => {
+
                     view! {
                         <label aria_disabled=move || {
                             if disabled.get() { Some("true") } else { None }
@@ -338,6 +331,7 @@ pub fn MenuItemPrimitive(
                                             checked
                                             disabled
                                             id
+                                            on:click=on_click
                                             value
                                         />
                                     }
@@ -364,6 +358,7 @@ pub fn MenuItemPrimitive(
                                             checked
                                             disabled
                                             id
+                                            on:click=on_click
                                             value
                                         />
                                     }
@@ -376,6 +371,6 @@ pub fn MenuItemPrimitive(
                         .into_any()
                 }
             }}
-        </li>
+        </div>
     }
 }

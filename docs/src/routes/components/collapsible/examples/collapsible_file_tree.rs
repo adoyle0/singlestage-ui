@@ -10,25 +10,15 @@ pub struct FileTreeItem {
 #[component]
 pub fn RenderItem(file_item: FileTreeItem) -> impl IntoView {
     if !file_item.items.is_empty() {
-        let open = RwSignal::new(false);
-
         view! {
-            <Collapsible open>
+            <Collapsible>
                 <CollapsibleTrigger>
                     <Button
                         variant="ghost"
                         size="sm"
-                        class="w-full justify-start transition-none hover:bg-accent hover:text-accent-foreground"
+                        class="w-full justify-start transition-none hover:bg-accent hover:text-accent-foreground aria-expanded:[&>span>svg]:rotate-90"
                     >
-                        <span class=move || {
-                            format!(
-                                "p-0 transition-transform{}",
-                                match open.get() {
-                                    true => " rotate-90",
-                                    false => "",
-                                },
-                            )
-                        }>{icon!(icondata::LuChevronRight)}</span>
+                        <span>{icon!(icondata::LuChevronRight)}</span>
                         {icon!(icondata::LuFolder)}
                         {file_item.name}
                     </Button>

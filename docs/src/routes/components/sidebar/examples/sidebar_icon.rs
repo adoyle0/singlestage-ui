@@ -465,25 +465,15 @@ fn AppSidebar() -> impl IntoView {
 
 #[component]
 pub fn SidebarIconExample() -> impl IntoView {
-    let is_mobile = RwSignal::new(false);
-
     view! {
-        <SidebarProvider is_mobile>
+        <SidebarProvider class="h-[700px]" modal=true>
             <AppSidebar />
             <SidebarInset>
-                <header class="flex h-16 shrink-0 items-center gap-2 border-b px-2">
+                <header class="flex sticky inset-x-0 top-0 z-10 gap-2 items-center border-b bg-(--background) shrink-0 h-16 p-2">
                     <SidebarTrigger />
                     <Separator orientation="vertical" class="mr-2 h-4" />
                     <Breadcrumb>
                         <BreadcrumbList>
-                            <Show when=move || !is_mobile.get()>
-                                <BreadcrumbItem>
-                                    <BreadcrumbLink>
-                                        <Link href="#">"Build Your Application"</Link>
-                                    </BreadcrumbLink>
-                                </BreadcrumbItem>
-                                <BreadcrumbSeparator />
-                            </Show>
                             <BreadcrumbItem>
                                 <BreadcrumbPage>"Data Fetching"</BreadcrumbPage>
                             </BreadcrumbItem>
@@ -496,7 +486,7 @@ pub fn SidebarIconExample() -> impl IntoView {
                         <Skeleton class="aspect-video" />
                         <Skeleton class="aspect-video" />
                     </div>
-                    <Skeleton class="flex-1 md:min-h-min" />
+                    {(0..7).into_iter().map(|_| view! { <Skeleton class="h-24" /> }).collect_view()}
                 </div>
             </SidebarInset>
         </SidebarProvider>

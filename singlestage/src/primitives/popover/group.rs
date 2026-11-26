@@ -1,16 +1,10 @@
-use super::MenuSubContext;
-use crate::Reactive;
+use super::MenuGroupContext;
 use leptos::{context::Provider, prelude::*};
 
-/// Contains all the parts of a sub menu.
+/// Contains multiple items.
 #[component]
-pub fn MenuSubPrimitive(
+pub fn MenuGroupPrimitive(
     children: Children,
-
-    /// Reactive signal that can remotely control the open state of the popover **but is not
-    /// coupled to the actual open state of the popover**
-    #[prop(optional, into)]
-    open: Reactive<bool>,
 
     // GLOBAL ATTRIBUTES
     //
@@ -29,7 +23,7 @@ pub fn MenuSubPrimitive(
     #[prop(optional, into)]
     autofocus: MaybeProp<bool>,
     /// Apply classes to the element.
-    #[prop(optional, into)]
+    #[prop(into)]
     class: MaybeProp<String>,
     /// Allows client-side editing of the element by the user.
     ///
@@ -93,9 +87,6 @@ pub fn MenuSubPrimitive(
     /// Designate an element as a popover element.
     #[prop(optional, into)]
     popover: MaybeProp<String>,
-    /// Define the semantic meaning of content.
-    #[prop(optional, into)]
-    role: MaybeProp<String>,
     /// Assigns a slot to an element.
     #[prop(optional, into)]
     slot: MaybeProp<String>,
@@ -117,13 +108,11 @@ pub fn MenuSubPrimitive(
     #[prop(optional, into)]
     translate: MaybeProp<String>,
 ) -> impl IntoView {
-    let menu_id = RwSignal::new(String::new());
-    let trigger_id = RwSignal::new(String::new());
+    let heading_id = RwSignal::new("".to_string());
 
-    let context = MenuSubContext {
-        menu_id,
-        open,
-        trigger_id,
+    let context = MenuGroupContext {
+        heading_id: heading_id.into(),
+        ..Default::default()
     };
 
     let global_attrs_1 = view! {
@@ -131,7 +120,6 @@ pub fn MenuSubPrimitive(
             accesskey=move || accesskey.get()
             autocapitalize=move || autocapitalize.get()
             autofocus=move || autofocus.get()
-            class=move || class.get()
             contenteditable=move || contenteditable.get()
             dir=move || dir.get()
             draggable=move || draggable.get()
@@ -156,7 +144,6 @@ pub fn MenuSubPrimitive(
             nonce=move || nonce.get()
             part=move || part.get()
             popover=move || popover.get()
-            role=move || role.get()
             slot=move || slot.get()
             spellcheck=move || spellcheck.get()
             style=move || style.get()
@@ -168,8 +155,11 @@ pub fn MenuSubPrimitive(
 
     view! {
         <div
-            on:mouseenter=move |_| { open.set(true) }
-            on:mouseleave=move |_| { open.set(false) }
+            aria_labelledby=move || heading_id.get()
+            class=move || {
+                format!("singlestage-dropdown-menu-group {}", class.get().unwrap_or_default())
+            }
+            role="group"
 
             {..global_attrs_1}
             {..global_attrs_2}

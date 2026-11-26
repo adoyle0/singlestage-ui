@@ -1,12 +1,12 @@
-use crate::{Reactive, TooltipContext};
+#[cfg(feature = "sidebar")]
+use crate::SidebarMenuButtonContext;
+
+use crate::{Reactive, primitives::*};
 use leptos::prelude::*;
 
 /// Contains the content displayed within the tooltip popover.
 #[component]
 pub fn TooltipContent(
-    // TODO: do something less hacky
-    #[prop(optional)] sidebar_button: bool,
-
     children: Children,
 
     /// Set where the tooltip is rendered along the chosen side.
@@ -122,7 +122,7 @@ pub fn TooltipContent(
     #[prop(optional, into)]
     translate: MaybeProp<String>,
 ) -> impl IntoView {
-    let tooltip = expect_context::<TooltipContext>();
+    let tooltip = expect_context::<PopoverContext>();
     let content_ref = NodeRef::<leptos::html::Div>::new();
 
     Effect::new(move || {
@@ -169,12 +169,17 @@ pub fn TooltipContent(
         />
     };
 
+    #[cfg(feature = "sidebar")]
+    let in_sidebar_menu_button: bool = use_context::<SidebarMenuButtonContext>().is_some();
+    #[cfg(not(feature = "sidebar"))]
+    let in_sidebar_menu_button: bool = false;
+
     view! {
         <div
             class=move || {
                 format!(
                     "singlestage-tooltip-content singlestage-popover singlestage-popover-animations {} {} {}",
-                    if sidebar_button {
+                    if in_sidebar_menu_button {
                         match side.get().as_str() {
                             "right" => "singlestage-popover-left",
                             _ => "singlestage-popover-right",

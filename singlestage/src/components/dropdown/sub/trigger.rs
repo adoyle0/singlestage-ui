@@ -18,12 +18,6 @@ pub fn DropdownMenuSubTrigger(
     #[prop(optional, into)]
     variant: MaybeProp<String>,
 
-    // LI ATTRIBRUTES
-    //
-    /// The current ordinal value of the item.
-    #[prop(optional, into)]
-    value: MaybeProp<String>,
-
     // GLOBAL ATTRIBUTES
     //
     /// A space separated list of keys to focus this element. The first key available on the user's
@@ -162,7 +156,6 @@ pub fn DropdownMenuSubTrigger(
             tabindex=move || tabindex.get()
             title=move || title.get()
             translate=move || translate.get()
-            value=move || value.get()
         />
     };
 
@@ -174,7 +167,6 @@ pub fn DropdownMenuSubTrigger(
             disabled
             id
             inset
-            value
             variant
 
             {..global_attrs_1}

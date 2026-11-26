@@ -1,4 +1,4 @@
-use crate::PopoverContext;
+use crate::primitives::*;
 use leptos::prelude::*;
 
 /// The component that pops out when the popover is open.
@@ -185,7 +185,7 @@ pub fn PopoverContent(
             node_ref=menu_ref
             id={
                 let menu_id = id.get().unwrap_or(uuid::Uuid::new_v4().to_string());
-                menu.menu_id.set(menu_id.clone());
+                menu.target_id.set(menu_id.clone());
                 menu_id
             }
             popover=move || if !menu.modal.get() { "auto" } else { "manual" }

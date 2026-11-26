@@ -1,3 +1,5 @@
+// TODO: This should probably have a primitive shared with Link
+
 #[cfg(feature = "breadcrumb")]
 use crate::BreadcrumbLinkContext;
 
@@ -10,17 +12,12 @@ use crate::FieldContext;
 #[cfg(feature = "input_group")]
 use crate::InputGroupContext;
 
-#[cfg(feature = "popover")]
-use crate::PopoverContext;
-
-#[cfg(feature = "sheet")]
-use crate::{SheetCloseContext, SheetContext};
-
 #[cfg(feature = "sidebar")]
 use crate::{SidebarContext, SidebarMenuButtonContext};
 
 use crate::{Reactive, primitives::*};
 use leptos::prelude::*;
+use leptos::web_sys::MouseEvent;
 
 /// Creates a button.
 #[component]
@@ -58,7 +55,7 @@ pub fn Button(
     command: MaybeProp<String>,
     /// Turn this button into a command button for an element via id.
     #[prop(optional, into)]
-    commandfor: MaybeProp<String>,
+    commandfor: Reactive<String>,
     /// Toggle whether or not the input is disabled.
     #[prop(optional, into)]
     disabled: Reactive<bool>,
@@ -96,19 +93,21 @@ pub fn Button(
     name: MaybeProp<String>,
     /// Id of a popover to control.
     #[prop(optional, into)]
-    popovertarget: MaybeProp<String>,
+    popovertarget: Reactive<String>,
     /// The action to perform on the target popover.
     ///
     /// Accepted values: "hide" | "show" | "toggle"
     #[prop(optional, into)]
-    popovertargetaction: MaybeProp<String>,
+    popovertargetaction: Reactive<String>,
     /// The value associated with this button's `name` when submitted with form data.
     #[prop(optional, into)]
     value: MaybeProp<String>,
 
     // ARIA ATTRIBUTES
     //
+    #[prop(optional, into)] aria_controls: Reactive<String>,
     #[prop(optional, into)] aria_current: MaybeProp<String>,
+    #[prop(optional, into)] aria_haspopup: Reactive<String>,
     /// Provide a custom accessible name for this element.
     #[prop(optional, into)]
     aria_label: MaybeProp<String>,
@@ -156,7 +155,7 @@ pub fn Button(
     hidden: MaybeProp<String>,
     /// Set the id of this element.
     #[prop(optional, into)]
-    id: MaybeProp<String>,
+    id: Reactive<String>,
     /// Toggle if the browser reacts to input events from this element.
     #[prop(optional, into)]
     inert: MaybeProp<bool>,
@@ -240,8 +239,6 @@ pub fn Button(
 
     let button_attrs = view! {
         <{..}
-            command=move || command.get()
-            commandfor=move || commandfor.get()
             form=move || form.get()
             formaction=move || formaction.get()
             formenctype=move || formenctype.get()
@@ -300,91 +297,158 @@ pub fn Button(
     #[cfg(not(feature = "input_group"))]
     let in_input_group: bool = false;
 
-    #[cfg(feature = "popover")]
-    let in_popover_menu_item: bool = use_context::<MenuItemContext>().is_some();
-    #[cfg(not(feature = "popover"))]
-    let in_popover_menu_item: bool = false;
-
     #[cfg(feature = "sidebar")]
     let in_sidebar_menu_button: bool = use_context::<SidebarMenuButtonContext>().is_some();
     #[cfg(not(feature = "sidebar"))]
     let in_sidebar_menu_button: bool = false;
 
-    #[cfg(feature = "dialog")]
-    let is_dialog_action: bool = use_context::<DialogActionContext>().is_some();
-    #[cfg(not(feature = "dialog"))]
-    let is_dialog_action: bool = false;
-
-    #[cfg(feature = "dialog")]
-    let is_dialog_cancel: bool = use_context::<DialogCancelContext>().is_some();
-    #[cfg(not(feature = "dialog"))]
-    let is_dialog_cancel: bool = false;
-
-    #[cfg(feature = "dialog")]
-    let is_dialog_close: bool = use_context::<DialogCloseContext>().is_some();
-    #[cfg(not(feature = "dialog"))]
-    let is_dialog_close: bool = false;
-
-    #[cfg(feature = "sheet")]
-    let is_sheet_close: bool = use_context::<SheetCloseContext>().is_some();
-    #[cfg(not(feature = "sheet"))]
-    let is_sheet_close: bool = false;
-
     let is_trigger: bool = use_context::<TriggerContext>().is_some();
+
+    let on_click = move |ev: MouseEvent| {
+        #[cfg(feature = "popover")]
+        if let Some(trigger) = use_context::<TriggerContext>() {
+            match trigger.trigger_type {
+                TriggerType::Close | TriggerType::DialogCancel => {
+                    if let Some(popover) = use_context::<PopoverContext>()
+                        && popover.modal.get_untracked()
+                    {
+                        ev.prevent_default();
+                        popover.open.set(false);
+                    }
+                }
+                #[cfg(feature = "collapsible")]
+                TriggerType::Collapsible => {
+                    let collapsible = expect_context::<CollapsibleContext>();
+                    collapsible.open.set(!collapsible.open.get_untracked());
+                }
+                TriggerType::Menu | TriggerType::Dialog | TriggerType::Popover => {
+                    if let Some(popover) = use_context::<PopoverContext>()
+                        && popover.modal.get_untracked()
+                    {
+                        ev.prevent_default();
+                        popover.open.set(!popover.open.get_untracked());
+                    }
+                }
+                _ => {}
+            }
+        }
+        #[cfg(feature = "sidebar")]
+        if in_sidebar_menu_button
+            && let Some(sidebar) = use_context::<SidebarContext>()
+            && sidebar.is_mobile.get_untracked()
+            && !sidebar.modal.get_untracked()
+        {
+            sidebar.open.set(false);
+        }
+    };
+
+    #[cfg(not(feature = "popover"))]
+    let button_id: Option<String> = { Some(id.get_untracked()) };
+    #[cfg(feature = "popover")]
+    let button_id: Option<String> = {
+        let id = id.get_untracked();
+
+        if let Some(trigger) = use_context::<TriggerContext>() {
+            match trigger.trigger_type {
+                TriggerType::Collapsible => None,
+                TriggerType::Menu | TriggerType::Dialog | TriggerType::Popover => {
+                    if let Some(popover) = use_context::<PopoverContext>() {
+                        if popover.trigger_id.get_untracked().is_empty() {
+                            if id.is_empty() {
+                                let uuid = uuid::Uuid::new_v4();
+                                popover.trigger_id.set(uuid.to_string());
+                                Some(uuid.to_string())
+                            } else {
+                                popover.trigger_id.set(id.clone());
+                                Some(id)
+                            }
+                        } else {
+                            Some(popover.trigger_id.get_untracked())
+                        }
+                    } else {
+                        None
+                    }
+                }
+                _ => None,
+            }
+        } else if !id.is_empty() {
+            Some(id)
+        } else {
+            None
+        }
+    };
+
+    #[cfg(feature = "popover")]
+    let target_id = move || {
+        if let Some(trigger) = use_context::<TriggerContext>() {
+            match trigger.trigger_type {
+                TriggerType::Collapsible => None,
+                _ => {
+                    if let Some(popover) = use_context::<PopoverContext>() {
+                        Some(popover.target_id.get())
+                    } else {
+                        None
+                    }
+                }
+            }
+        } else {
+            None
+        }
+    };
+    #[cfg(not(feature = "popover"))]
+    let target_id = move || {
+        if false { Some("".to_string()) } else { None }
+    };
 
     view! {
         <button
             aria_controls=move || {
-                if is_trigger {
-                    #[cfg(feature = "dropdown")]
-                    if let Some(dropdown) = use_context::<PopoverMenuContext>()
-                        && !in_popover_menu_item
-                    {
-                        return Some(dropdown.menu_id.get());
-                    }
-                    #[cfg(feature = "popover")]
-                    if let Some(popover) = use_context::<PopoverContext>() {
-                        return Some(popover.menu_id.get());
-                    }
-                    #[cfg(feature = "sheet")]
-                    if cfg!(feature = "sheet") && let Some(sheet) = use_context::<SheetContext>() {
-                        return Some(sheet.content_id.get());
-                    }
-                    if false { return Some("".to_string()) } else { return None }
-                } else {
-                    #[cfg(feature = "popover")]
-                    if let Some(menu_item) = use_context::<MenuItemContext>()
-                        && menu_item.dismiss.get()
-                        && let Some(menu) = use_context::<PopoverMenuContext>()
-                    {
-                        return Some(menu.menu_id.get());
-                    }
-                    return None;
-                }
+                let aria_controls = aria_controls.get();
+                if !aria_controls.is_empty() { Some(aria_controls) } else { target_id() }
             }
+
             aria_current=move || aria_current.get()
             aria_disabled=move || { if update_disabled() { Some("true") } else { None } }
             aria_expanded=move || {
-                if is_trigger {
-                    #[cfg(feature = "popover")]
-                    if let Some(dropdown) = use_context::<PopoverMenuContext>()
-                        && dropdown.open.get()
-                    {
-                        return Some("true".to_owned());
+                #[cfg(feature = "popover")]
+                if let Some(trigger) = use_context::<TriggerContext>() {
+                    match trigger.trigger_type {
+                        #[cfg(feature = "collapsible")]
+                        TriggerType::Collapsible => {
+                            let context = expect_context::<CollapsibleContext>();
+                            if context.open.get() { Some("true".to_string()) } else { None }
+                        }
+                        TriggerType::Popover | TriggerType::Menu => {
+                            let context = expect_context::<PopoverContext>();
+                            if context.open.get() { Some("true".to_string()) } else { None }
+                        }
+                        _ => None,
                     }
-                    #[cfg(feature = "collapsible")]
-                    if let Some(collapsible) = use_context::<CollapsibleContext>()
-                        && collapsible.open.get()
-                    {
-                        return Some("true".to_owned());
-                    }
-                    if false { return Some("".to_string()) } else { return None }
                 } else {
-                    return None
+                    None
                 }
             }
             aria_haspopup=move || {
-                if is_trigger || in_popover_menu_item { Some("menu") } else { None }
+                #[cfg(feature = "popover")]
+                if let Some(trigger) = use_context::<TriggerContext>() {
+                    match trigger.trigger_type {
+                        TriggerType::Collapsible => None,
+                        _ => {
+                            if let Some(popover) = use_context::<PopoverContext>()
+                                && !popover.modal.get()
+                            {
+                                match trigger.trigger_type {
+                                    TriggerType::Menu => Some("menu"),
+                                    _ => None,
+                                }
+                            } else {
+                                None
+                            }
+                        }
+                    }
+                } else {
+                    None
+                }
             }
             aria_invalid=move || { if update_invalid() { Some("true") } else { None } }
             aria_label=move || aria_label.get()
@@ -395,8 +459,6 @@ pub fn Button(
                     } else {
                         class.get().unwrap_or_default()
                     }
-                } else if in_popover_menu_item {
-                    class.get().unwrap_or_default()
                 } else if in_sidebar_menu_button {
                     format!(
                         "singlestage-sidebar-menu-button {} {} {}",
@@ -442,16 +504,9 @@ pub fn Button(
                         },
                     );
                     format!(
-                        "singlestage-button{}{}{} {} {} {}",
+                        "singlestage-button{}{} {} {} {}",
                         if in_input_group { " singlestage-input-group-button" } else { "" },
                         if is_trigger { " singlestage-trigger" } else { "" },
-                        if is_dialog_action {
-                            " singlestage-alert-dialog-action"
-                        } else if is_dialog_cancel {
-                            " singlestage-alert-dialog-cancel"
-                        } else {
-                            ""
-                        },
                         match variant.get().unwrap_or_default().as_str() {
                             "secondary" => "singlestage-button-variant-secondary",
                             "outline" => "singlestage-button-variant-outline",
@@ -459,7 +514,9 @@ pub fn Button(
                             "link" => "singlestage-button-variant-link",
                             "destructive" => "singlestage-button-variant-destructive",
                             _ => {
-                                if is_dialog_cancel {
+                                if let Some(trigger) = use_context::<TriggerContext>()
+                                    && trigger.trigger_type == TriggerType::DialogCancel
+                                {
                                     "singlestage-button-variant-outline"
                                 } else if in_input_group && variant.get().is_none() {
                                     "singlestage-button-variant-ghost"
@@ -473,158 +530,88 @@ pub fn Button(
                     )
                 }
             }
-            disabled=update_disabled
-            prop:disabled=update_disabled
-            id=move || {
-                if is_trigger {
-                    let trigger_id = id.get().unwrap_or(uuid::Uuid::new_v4().to_string());
-                    #[cfg(feature = "dropdown")]
-                    if let Some(dropdown) = use_context::<PopoverMenuContext>() {
-                        dropdown.trigger_id.set(trigger_id.clone());
-                        return None;
+            command=move || {
+                if let Some(command) = command.get() {
+                    Some(command)
+                } else if let Some(target) = use_context::<TriggerContext>() {
+                    match target.trigger_type {
+                        TriggerType::Dialog => Some("show-modal".to_string()),
+                        TriggerType::Close | TriggerType::DialogCancel => Some("close".to_string()),
+                        _ => None,
                     }
-                    #[cfg(feature = "popover")]
-                    if let Some(popover) = use_context::<PopoverContext>() {
-                        popover.trigger_id.set(trigger_id.clone());
-                        return None;
-                    }
-                    #[cfg(feature = "sheet")]
-                    if let Some(sheet) = use_context::<SheetContext>() {
-                        sheet.trigger_id.set(trigger_id.clone());
-                        return None;
-                    }
-                    Some(trigger_id)
-                } else {
-                    id.get()
-                }
-            }
-            on:click=move |ev| {
-                #[cfg(feature = "dialog")]
-                if let Some(dialog) = use_context::<DialogContext>() {
-                    if is_trigger {
-                        dialog.open.set(true);
-                    } else if (is_dialog_action || is_dialog_cancel || is_dialog_close)
-                        && dismiss.get()
-                    {
-                        dialog.open.set(false);
-                    }
-                    return;
-                }
-                #[cfg(feature = "popover")]
-                if let Some(popover) = use_context::<PopoverContext>() && is_trigger {
-                    if let Some(menu_item) = use_context::<MenuItemContext>()
-                        && let Some(menu) = use_context::<PopoverMenuContext>() && !menu.modal.get()
-                        && menu_item.dismiss.get() && dismiss.get()
-                    {
-                        ev.prevent_default();
-                        menu.open.set(false);
-                        return;
-                    }
-                    if popover.modal.get_untracked() {
-                        ev.prevent_default();
-                        popover.open.set(!popover.open.get_untracked());
-                        return;
-                    }
-                    return;
-                }
-                #[cfg(feature = "dropdown")]
-                if let Some(dropdown) = use_context::<PopoverMenuContext>() {
-                    if let Some(menu_item) = use_context::<MenuItemContext>() {
-                        if !menu_item.dismiss.get_untracked() {
-                            ev.prevent_default();
-                        }
-                        return;
-                    } else {
-                        if dropdown.modal.get_untracked() {
-                            ev.prevent_default();
-                            dropdown.open.set(!dropdown.open.get_untracked());
-                        }
-                        return;
-                    }
-                }
-                #[cfg(feature = "collapsible")]
-                if let Some(collapsible) = use_context::<CollapsibleContext>() {
-                    collapsible.open.set(!collapsible.open.get_untracked());
-                    return;
-                }
-                #[cfg(feature = "sheet")]
-                if let Some(sheet) = use_context::<SheetContext>() {
-                    if is_trigger && !in_sidebar_menu_button {
-                        sheet.open.set(true);
-                    } else if (is_sheet_close || in_sidebar_menu_button) && dismiss.get() {
-                        sheet.open.set(false);
-                    }
-                    return;
-                }
-                return;
-            }
-            popovertarget=move || {
-                #[cfg(feature = "popover")]
-                if is_trigger {
-                    let mut target_id: Option<String> = None;
-                    if let Some(popovertarget) = popovertarget.get() {
-                        target_id = Some(popovertarget);
-                    }
-                    #[cfg(feature = "dropdown")]
-                    if let Some(dropdown) = use_context::<PopoverMenuContext>()
-                        && !in_popover_menu_item
-                    {
-                        target_id = Some(dropdown.menu_id.get());
-                    }
-                    #[cfg(feature = "popover")]
-                    if let Some(popover) = use_context::<PopoverContext>() {
-                        target_id = Some(popover.menu_id.get());
-                    }
-                    #[cfg(feature = "sheet")]
-                    if let Some(sheet) = use_context::<SheetContext>() {
-                        target_id = Some(sheet.content_id.get());
-                    }
-                    return target_id;
-                } else if let Some(menu_item) = use_context::<MenuItemContext>() {
-                    if let Some(menu) = use_context::<PopoverMenuContext>()
-                        && menu_item.dismiss.get()
-                    {
-                        return Some(menu.menu_id.get());
-                    } else {
-                        return None;
-                    }
-                }
-                popovertarget.get()
-            }
-            popovertargetaction=move || {
-                #[cfg(feature = "popover")]
-                if is_trigger {
-                    Some("toggle".to_string())
-                } else if let Some(menu_item) = use_context::<MenuItemContext>()
-                    && menu_item.dismiss.get()
-                {
-                    Some("toggle".to_string())
-                } else {
-                    popovertargetaction.get()
-                }
-                #[cfg(not(feature = "popover"))]
-                if is_trigger { Some("toggle".to_string()) } else { popovertargetaction.get() }
-            }
-            style:anchor-name=move || {
-                #[cfg(feature = "dropdown")]
-                if is_trigger && let Some(dropdown) = use_context::<PopoverMenuContext>() {
-                    return Some(format!("--{}", dropdown.trigger_id.get()));
-                }
-                #[cfg(feature = "popover")]
-                if let Some(popover) = use_context::<PopoverContext>() {
-                    return Some(format!("--{}", popover.trigger_id.get()));
-                }
-                if false { Some("".to_string()) } else { None }
-            }
-            type=move || {
-                if let Some(button_type) = button_type.get() {
-                    Some(button_type)
-                } else if is_trigger || in_popover_menu_item || is_dialog_close || is_sheet_close {
-                    Some("button".to_string())
                 } else {
                     None
                 }
             }
+            commandfor={move || {
+                #[cfg(not(feature = "popover"))] return commandfor.get();
+                #[cfg(feature = "popover")]
+                if let Some(trigger) = use_context::<TriggerContext>() {
+                    match trigger.trigger_type {
+                        TriggerType::Dialog | TriggerType::Close | TriggerType::DialogCancel => {
+                            if let Some(popover) = use_context::<PopoverContext>()
+                                && !popover.modal.get()
+                            {
+                                target_id()
+                            } else {
+                                None
+                            }
+                        }
+                        _ => None,
+                    }
+                } else {
+                    None
+                }
+            }}
+            disabled=update_disabled
+            prop:disabled=update_disabled
+            style:anchor-name={
+                #[cfg(not(feature = "popover"))] if false { Some("".to_string()) } else { None }
+                #[cfg(feature = "popover")]
+                if let Some(target) = use_context::<TriggerContext>() {
+                    match target.trigger_type {
+                        TriggerType::Menu | TriggerType::Popover => {
+                            if let Some(id) = &button_id { Some(format!("--{}", id)) } else { None }
+                        }
+                        _ => None,
+                    }
+                } else {
+                    None
+                }
+            }
+            id=button_id
+            on:click=on_click
+            popovertarget=move || {
+                if !popovertarget.get().is_empty() {
+                    Some(popovertarget.get())
+                } else {
+                    target_id()
+                }
+            }
+            popovertargetaction=move || {
+                #[cfg(not(feature = "popover"))] return popovertargetaction.get();
+                #[cfg(feature = "popover")]
+                if let Some(trigger) = use_context::<TriggerContext>() {
+                    match trigger.trigger_type {
+                        TriggerType::Collapsible => None,
+                        _ => {
+                            if let Some(popover) = use_context::<PopoverContext>()
+                                && !popover.modal.get()
+                            {
+                                match trigger.trigger_type {
+                                    TriggerType::Menu => Some("toggle".to_string()),
+                                    _ => None,
+                                }
+                            } else {
+                                None
+                            }
+                        }
+                    }
+                } else {
+                    None
+                }
+            }
+            type=move || { if is_trigger { Some("button".to_string()) } else { button_type.get() } }
 
             {..global_attrs_1}
             {..global_attrs_2}

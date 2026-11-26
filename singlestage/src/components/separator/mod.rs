@@ -158,53 +158,22 @@ pub fn Separator(
         />
     };
 
-    #[cfg(feature = "item")]
-    let in_item: bool = use_context::<ItemContext>().is_some();
-    #[cfg(not(feature = "item"))]
-    let in_item: bool = false;
+    view! {
+        <div
+            class=move || {
+                format!(
+                    "singlestage-separator {} {}",
+                    match orientation.get().unwrap_or_default().as_str() {
+                        "vertical" => "singlestage-separator-vertical",
+                        _ => "singlestage-separator-horizontal",
+                    },
+                    class.get().unwrap_or_default(),
+                )
+            }
 
-    #[cfg(feature = "popover")]
-    let in_popover: bool = use_context::<PopoverMenuContext>().is_some();
-    #[cfg(not(feature = "popover"))]
-    let in_popover: bool = false;
-
-    if in_popover {
-        view! {
-            <hr
-                class=move || {
-                    format!(
-                        "singlestage-dropdown-menu-separator {}",
-                        class.get().unwrap_or_default(),
-                    )
-                }
-                role="separator"
-
-                {..global_attrs_1}
-                {..global_attrs_2}
-            />
-            {children.map(|c| c())}
-        }
-        .into_any()
-    } else {
-        view! {
-            <div
-                class=move || {
-                    format!(
-                        "singlestage-separator{} {} {}",
-                        if in_item { " singlestage-item-separator" } else { "" },
-                        match orientation.get().unwrap_or_default().as_str() {
-                            "vertical" => "singlestage-separator-vertical",
-                            _ => "singlestage-separator-horizontal",
-                        },
-                        class.get().unwrap_or_default(),
-                    )
-                }
-
-                {..global_attrs_1}
-                {..global_attrs_2}
-            ></div>
-            {children.map(|c| c())}
-        }
-        .into_any()
+            {..global_attrs_1}
+            {..global_attrs_2}
+        ></div>
+        {children.map(|c| c())}
     }
 }

@@ -144,12 +144,7 @@ pub fn ContextMenuTrigger(
     };
 
     let context_menu = expect_context::<ContextMenuContext>();
-    let menu = expect_context::<PopoverMenuContext>();
-
-    // Keep track of when the user triggers the menu
-    // So it doesn't flicker when tapping on the trigger area
-    // If the menu wasn't opened previously
-    let triggered = RwSignal::new(false);
+    let menu = expect_context::<PopoverContext>();
 
     view! {
         <div
@@ -158,33 +153,9 @@ pub fn ContextMenuTrigger(
                 context_menu.x.set(ev.x());
                 context_menu.y.set(ev.y());
                 menu.open.set(true);
-                triggered.set(true);
             }
-
-            // Prevent the menu getting immediately soft dismissed after opening
-            on:mouseup=move |ev| {
-                if ev.button() == 2 {
-                    menu.open.set(true);
-                }
-            }
-            on:touchend=move |_ev| {
-                if triggered.get() {
-                    menu.open.set(true);
-                }
-            }
-
-            // Allow closing the menu if the trigger area is touched/clicked again
-            on:mousedown=move |_ev| {
-                if menu.open.get_untracked() && !menu.modal.get_untracked() {
-                    menu.open.set(false);
-                    triggered.set(false);
-                }
-            }
-            on:touchstart=move |_ev| {
-                if menu.open.get_untracked() && !menu.modal.get_untracked() {
-                    menu.open.set(false);
-                    triggered.set(false);
-                }
+            on:click=move |_ev| {
+                menu.open.set(false);
             }
 
             {..global_attrs_1}

@@ -1,10 +1,10 @@
-use crate::SidebarContext;
+use crate::primitives::*;
 use leptos::prelude::*;
 
 /// A clickable rail on the inner edge of the sidebar that works as an open button.
 #[component]
 pub fn SidebarRail() -> impl IntoView {
-    let sidebar = expect_context::<SidebarContext>();
+    let sidebar = expect_context::<PopoverContext>();
 
     view! {
         <button

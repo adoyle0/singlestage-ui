@@ -8,9 +8,7 @@ pub fn ButtonGroupDropdownExample() -> impl IntoView {
             <Button variant="outline">"Follow"</Button>
             <DropdownMenu>
                 <DropdownMenuTrigger>
-                    <Button variant="outline" class="!px-2">
-                        {icon!(icondata::LuChevronDown)}
-                    </Button>
+                    <Button variant="outline">{icon!(icondata::LuChevronDown)}</Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
                     <DropdownMenuGroup>

@@ -8,9 +8,9 @@
       @apply flex-1;
     }
 
-    > .singlestage-trigger:not([class*="w-"]) {
-      @apply w-fit;
-    }
+    /* > .singlestage-trigger:not([class*="w-"]) { */
+    /*   @apply w-fit; */
+    /* } */
 
     *:focus-visible {
       @apply relative
@@ -34,27 +34,21 @@
   }
 
   .singlestage-button-group-orientation-horizontal {
-    /* @apply *:data-slot:rounded-r-none */
-    /* [&>[data-slot]~[data-slot]]:rounded-l-none */
-    /* [&>[data-slot]~[data-slot]]:border-l-0; */
-
-    > *:not(:last-child),
-    > *:not(:last-child) > .singlestage-trigger,
-    > *:not(:last-child) > .singlestage-select,
-    > *:not(:last-child) > .singlestage-input-group-input,
-    > *:not(:last-child) > .singlestage-input-group-addon,
-    > *:not(:last-child) > .singlestage-tooltip-trigger > .singlestage-button {
-      @apply rounded-r-none;
+    > *:not(:last-child):not(:has(+ .singlestage-popover:last-child)),
+    > .singlestage-tooltip:not(:has(+ .singlestage-popover:last-child)) > *,
+    > .singlestage-select-wrapper:not(:last-child) > .singlestage-select {
+      &:not(.singlestage-popover) {
+        @apply rounded-r-none;
+      }
     }
 
     > *:not(:first-child),
-    > *:not(:first-child) > .singlestage-trigger,
-    > *:not(:first-child) > .singlestage-select,
-    > *:not(:first-child) > .singlestage-input-group-input,
-    > *:not(:first-child) > .singlestage-input-group-addon,
-    > *:not(:first-child) > .singlestage-tooltip-trigger > .singlestage-button {
-      @apply border-l-0
-      rounded-l-none;
+    > .singlestage-tooltip:not(:first-child) > *,
+    > .singlestage-select-wrapper:not(:first-child) > .singlestage-select {
+      &:not(.singlestage-popover) {
+        @apply border-l-0
+        rounded-l-none;
+      }
     }
 
     .singlestage-button-group-separator {
@@ -80,27 +74,22 @@
 
   .singlestage-button-group-orientation-vertical {
     @apply flex-col;
-    /* *:data-slot:rounded-b-none */
-    /* [&>[data-slot]~[data-slot]]:rounded-t-none */
-    /* [&>[data-slot]~[data-slot]]:border-t-0; */
 
-    > *:not(:last-child),
-    > *:not(:last-child) > .singlestage-trigger,
-    > *:not(:last-child) > .singlestage-select,
-    > *:not(:last-child) > .singlestage-input-group-input,
-    > *:not(:last-child) > .singlestage-input-group-addon,
-    > *:not(:last-child) > .singlestage-tooltip-trigger > .singlestage-button {
-      @apply rounded-b-none;
+    > *:not(:last-child):not(:has(+ .singlestage-popover:last-child)),
+    > .singlestage-tooltip:not(:has(+ .singlestage-popover:last-child)) > *,
+    > .singlestage-select-wrapper:not(:last-child) > .singlestage-select {
+      &:not(.singlestage-popover) {
+        @apply rounded-b-none;
+      }
     }
 
     > *:not(:first-child),
-    > *:not(:first-child) > .singlestage-trigger,
-    > *:not(:first-child) > .singlestage-select,
-    > *:not(:first-child) > .singlestage-input-group-input,
-    > *:not(:first-child) > .singlestage-input-group-addon,
-    > *:not(:first-child) > .singlestage-tooltip-trigger > .singlestage-button {
-      @apply border-t-0
-      rounded-t-none;
+    > .singlestage-tooltip:not(:first-child) > *,
+    > .singlestage-select-wrapper:not(:first-child) > .singlestage-select {
+      &:not(.singlestage-popover) {
+        @apply border-t-0
+        rounded-t-none;
+      }
     }
 
     .singlestage-button-group-separator {

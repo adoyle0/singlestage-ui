@@ -30,9 +30,9 @@ pub fn DialogStickyFooterExample() -> impl IntoView {
                     </For>
                 </ScrollArea>
                 <DialogFooter>
-                    <DialogClose>
-                        <Button variant="outline">"Close"</Button>
-                    </DialogClose>
+                    <DialogCancel>
+                        <Button>"Close"</Button>
+                    </DialogCancel>
                 </DialogFooter>
             </DialogContent>
         </Dialog>
