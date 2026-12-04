@@ -114,7 +114,7 @@ pub fn ThemeSwitcher() -> impl IntoView {
     });
 
     view! {
-        <span class="flex space-x-2">
+        <div class="flex space-x-2">
             <Tooltip>
                 <TooltipTrigger>
                     <Select value=selected_base todo_name_me_size="sm">
@@ -198,6 +198,6 @@ pub fn ThemeSwitcher() -> impl IntoView {
                     <p>"GitHub repository"</p>
                 </TooltipContent>
             </Tooltip>
-        </span>
+        </div>
     }
 }

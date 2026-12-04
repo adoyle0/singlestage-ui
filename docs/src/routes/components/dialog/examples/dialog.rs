@@ -4,19 +4,19 @@ use singlestage::*;
 #[component]
 pub fn DialogExample() -> impl IntoView {
     view! {
-        <Dialog class="sm:max-w-sm">
+        <Dialog>
             <DialogTrigger>
                 <Button variant="outline">"Open Dialog"</Button>
             </DialogTrigger>
             <DialogContent>
-                <form>
-                    <DialogHeader>
-                        <DialogTitle>"Edit profile"</DialogTitle>
-                        <DialogDescription>
-                            "Make changes to your profile here. Click save when you're
-                            done."
-                        </DialogDescription>
-                    </DialogHeader>
+                <DialogHeader>
+                    <DialogTitle>"Edit profile"</DialogTitle>
+                    <DialogDescription>
+                        "Make changes to your profile here. Click save when you're
+                        done."
+                    </DialogDescription>
+                </DialogHeader>
+                <FieldGroup>
                     <FieldGroup>
                         <Field>
                             <Input value="Pedro Duarte">"Name"</Input>
@@ -25,13 +25,15 @@ pub fn DialogExample() -> impl IntoView {
                             <Input value="@peduarte">"Username"</Input>
                         </Field>
                     </FieldGroup>
-                    <DialogFooter>
-                        <DialogClose>
-                            <Button>"Cancel"</Button>
-                        </DialogClose>
+                </FieldGroup>
+                <DialogFooter>
+                    <DialogCancel>
+                        <Button>"Cancel"</Button>
+                    </DialogCancel>
+                    <DialogAction>
                         <Button>"Save changes"</Button>
-                    </DialogFooter>
-                </form>
+                    </DialogAction>
+                </DialogFooter>
             </DialogContent>
         </Dialog>
     }

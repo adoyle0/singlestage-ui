@@ -320,9 +320,32 @@ pub fn CheckboxPrimitive(
         />
     };
 
-    let input_id = uuid::Uuid::new_v4();
-    let label_id = uuid::Uuid::new_v4();
     let has_children = children.is_some();
+    let input_id: Option<String> = {
+        let uuid = uuid::Uuid::new_v4();
+
+        #[cfg(feature = "field")]
+        if let Some(field) = use_context::<FieldContext>() {
+            if let Some(id) = id.get_untracked() {
+                field.input_id.set(id.clone());
+                Some(id)
+            } else {
+                field.input_id.set(uuid.to_string());
+                Some(uuid.to_string())
+            }
+        } else {
+            None
+        }
+        #[cfg(not(feature = "field"))]
+        if let Some(id) = id.get_untracked() {
+            Some(id)
+        } else if has_children {
+            Some(uuid.to_string())
+        } else {
+            None
+        }
+    };
+    let label_id = uuid::Uuid::new_v4();
 
     let input_attrs = view! {
         <{..}
@@ -392,25 +415,7 @@ pub fn CheckboxPrimitive(
             disabled=move || disabled.get()
             prop:disabled=move || disabled.get()
             form=move || form.get()
-            id={move || {
-                #[cfg(feature = "field")]
-                if let Some(field) = use_context::<FieldContext>() {
-                    if let Some(id) = id.get_untracked() {
-                        field.input_id.set(id.clone());
-                        return Some(id);
-                    } else {
-                        field.input_id.set(input_id.to_string());
-                        return Some(input_id.to_string());
-                    }
-                }
-                if let Some(id) = id.get_untracked() {
-                    return Some(id)
-                } else if has_children {
-                    return Some(input_id.to_string())
-                } else {
-                    return None
-                }
-            }}
+            id=input_id.clone()
             name=move || {
                 if let Some(name) = name.get() {
                     Some(name)
@@ -462,13 +467,10 @@ pub fn CheckboxPrimitive(
         />
     };
 
-    #[cfg(feature = "field")]
-    let in_field: bool = use_context::<FieldContext>().is_some();
-
     #[allow(unused)]
     if let Some(children) = children {
         #[cfg(feature = "field")]
-        if in_field {
+        if let Some(_field) = use_context::<FieldContext>() {
             return view! {
                 <input
 
@@ -483,7 +485,7 @@ pub fn CheckboxPrimitive(
                     disabled
                     id=label_id.to_string()
                     invalid
-                    label_for=id.get_untracked().unwrap_or(input_id.to_string())
+                    label_for=input_id
                 >
                     {children()}
                 </LabelPrimitive>
@@ -498,7 +500,7 @@ pub fn CheckboxPrimitive(
                     disabled
                     id=label_id.to_string()
                     invalid
-                    label_for=id.get_untracked().unwrap_or(input_id.to_string())
+                    label_for=input_id
                 >
                     <input
 

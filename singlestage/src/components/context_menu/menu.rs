@@ -117,7 +117,7 @@ pub fn ContextMenu(
     #[prop(optional, into)]
     translate: MaybeProp<String>,
 ) -> impl IntoView {
-    let popover_context = PopoverMenuContext {
+    let popover_context = PopoverContext {
         modal: Reactive::from(false),
         ..Default::default()
     };

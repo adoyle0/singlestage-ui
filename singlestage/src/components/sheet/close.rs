@@ -1,10 +1,13 @@
+use crate::primitives::*;
 use leptos::{context::Provider, prelude::*};
-
-#[derive(Clone)]
-pub(crate) struct SheetCloseContext {}
 
 /// Wraps a button to be used to trigger closing the sheet.
 #[component]
 pub fn SheetClose(children: Children) -> impl IntoView {
-    view! { <Provider value=SheetCloseContext {}>{children()}</Provider> }
+    view! {
+        <Provider value=TriggerContext {
+            trigger_type: TriggerType::Close,
+            ..Default::default()
+        }>{children()}</Provider>
+    }
 }

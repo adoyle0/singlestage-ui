@@ -11,8 +11,7 @@
   }
 
   .singlestage-separator-vertical {
-    @apply self-stretch
-    my-auto
+    @apply my-auto
     w-px;
   }
 }

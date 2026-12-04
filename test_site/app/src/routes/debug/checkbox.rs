@@ -56,11 +56,11 @@ pub fn DebugCheckbox() -> impl IntoView {
             "Solo"
         </Switch>
 
-        <Field disabled invalid>
+        <Field disabled invalid orientation="horizontal">
             <Checkbox>"in Field"</Checkbox>
         </Field>
 
-        <Field disabled invalid>
+        <Field disabled invalid orientation="horizontal">
             <Switch>"in Field"</Switch>
         </Field>
 

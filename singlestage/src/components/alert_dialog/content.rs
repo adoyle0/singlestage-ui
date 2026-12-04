@@ -161,6 +161,7 @@ pub fn AlertDialogContent(
 
     view! {
         <DialogContentPrimitive
+            alert=true
             class
             close_button
             size

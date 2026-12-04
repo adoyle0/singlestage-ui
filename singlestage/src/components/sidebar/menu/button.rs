@@ -1,8 +1,9 @@
 #[cfg(feature = "tooltip")]
 use crate::{Tooltip, TooltipContent, TooltipTrigger};
 
-use crate::SidebarContext;
+use crate::{SidebarContext, primitives::*};
 use leptos::{context::Provider, prelude::*};
+use web_sys::MouseEvent;
 
 #[derive(Clone)]
 pub(crate) struct SidebarMenuButtonContext {}
@@ -13,12 +14,13 @@ pub fn SidebarMenuButton(
     children: Children,
     #[prop(optional, into)] tooltip: MaybeProp<String>,
 ) -> impl IntoView {
+    let context = SidebarMenuButtonContext {};
     let sidebar = expect_context::<SidebarContext>();
 
     #[cfg(feature = "tooltip")]
     if tooltip.get_untracked().is_some() {
         return view! {
-            <Provider value=SidebarMenuButtonContext {}>
+            <Provider value=context>
                 <Tooltip>
                     <TooltipTrigger>{children()}</TooltipTrigger>
                     <TooltipContent
@@ -28,7 +30,6 @@ pub fn SidebarMenuButton(
                         }
                         align="center"
                         side=sidebar.side
-                        sidebar_button=true
                     >
                         <p>{tooltip}</p>
                     </TooltipContent>
@@ -38,6 +39,5 @@ pub fn SidebarMenuButton(
         .into_any();
     }
 
-    return view! { <Provider value=SidebarMenuButtonContext {}>{children()}</Provider> }
-        .into_any();
+    return view! { <Provider value=context>{children()}</Provider> }.into_any();
 }

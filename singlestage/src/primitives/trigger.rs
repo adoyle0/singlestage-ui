@@ -1,9 +1,23 @@
 use leptos::{context::Provider, prelude::*};
 
-#[derive(Clone)]
-pub(crate) struct TriggerContext {}
+#[allow(unused)]
+#[derive(Clone, Default, PartialEq)]
+pub(crate) enum TriggerType {
+    #[default]
+    Close,
+    Collapsible,
+    Dialog,
+    DialogCancel,
+    Menu,
+    Popover,
+}
+
+#[derive(Clone, Default)]
+pub(crate) struct TriggerContext {
+    pub trigger_type: TriggerType,
+}
 
 #[component]
-pub fn TriggerPrimitive(children: Children) -> impl IntoView {
-    view! { <Provider value=TriggerContext {}>{children()}</Provider> }.into_any()
+pub fn TriggerPrimitive(children: Children, trigger_type: TriggerType) -> impl IntoView {
+    view! { <Provider value=TriggerContext { trigger_type }>{children()}</Provider> }.into_any()
 }

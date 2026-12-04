@@ -68,9 +68,7 @@ pub fn ThemeProviderInner(
             nonce=request_nonce()
             inner_html=move || {
                 match mode.get() {
-                    Mode::Dark => {
-                        format!("{}{}", base.get().light, base.get().dark)
-                    }
+                    Mode::Dark => format!("{}{}", base.get().light, base.get().dark),
                     Mode::Light => base.get().light.to_string(),
                     Mode::Auto => {
                         format!(

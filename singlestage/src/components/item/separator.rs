@@ -156,27 +156,22 @@ pub fn ItemSeparator(
         />
     };
 
-    if let Some(children) = children {
-        view! {
-            <Separator
-                orientation
+    view! {
+        <div
+            class=move || {
+                format!(
+                    "singlestage-separator singlestage-item-separator {} {}",
+                    match orientation.get().unwrap_or_default().as_str() {
+                        "vertical" => "singlestage-separator-vertical",
+                        _ => "singlestage-separator-horizontal",
+                    },
+                    class.get().unwrap_or_default(),
+                )
+            }
 
-                {..global_attrs_1}
-                {..global_attrs_2}
-            >
-                {children()}
-            </Separator>
-        }
-        .into_any()
-    } else {
-        view! {
-            <Separator
-                orientation
-
-                {..global_attrs_1}
-                {..global_attrs_2}
-            />
-        }
-        .into_any()
+            {..global_attrs_1}
+            {..global_attrs_2}
+        ></div>
+        {children.map(|c| c())}
     }
 }

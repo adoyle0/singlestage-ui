@@ -1,4 +1,4 @@
-use crate::TooltipContext;
+use crate::primitives::*;
 use leptos::prelude::*;
 
 /// Wraps the triggering element and opens the tooltip when hovered.
@@ -111,8 +111,6 @@ pub fn TooltipTrigger(
     #[prop(optional, into)]
     translate: MaybeProp<String>,
 ) -> impl IntoView {
-    let tooltip = expect_context::<TooltipContext>();
-
     let global_attrs_1 = view! {
         <{..}
             accesskey=move || accesskey.get()
@@ -151,17 +149,44 @@ pub fn TooltipTrigger(
         />
     };
 
+    let tooltip = expect_context::<PopoverContext>();
+
+    let trigger_id = id.get().unwrap_or(uuid::Uuid::new_v4().to_string());
+    tooltip.trigger_id.set(trigger_id.clone());
+
     view! {
         <div
-            class=move || format!("singlestage-tooltip-trigger {}", class.get().unwrap_or_default())
-            id={
-                let trigger_id = id.get().unwrap_or(uuid::Uuid::new_v4().to_string());
-                tooltip.trigger_id.set(trigger_id.clone());
-                trigger_id
+            class=move || format!("singlestage-tooltip {}", class.get().unwrap_or_default())
+            style:anchor-name=format!("--{}", &trigger_id)
+            id=trigger_id
+            on:mouseenter=move |_| {
+                if let Ok(res) = window().match_media("(pointer:fine)") && let Some(mqlist) = res
+                    && mqlist.matches()
+                {
+                    tooltip.open.set(true);
+                }
             }
-            on:mouseenter=move |_| { tooltip.open.set(true) }
-            on:mouseleave=move |_| { tooltip.open.set(false) }
-            style:anchor-name=move || format!("--{}", tooltip.trigger_id.get())
+            on:mouseleave=move |_| {
+                if let Ok(res) = window().match_media("(pointer:fine)") && let Some(mqlist) = res
+                    && mqlist.matches()
+                {
+                    tooltip.open.set(false);
+                }
+            }
+            on:focusin=move |_| {
+                if let Ok(res) = window().match_media("(pointer:fine)") && let Some(mqlist) = res
+                    && mqlist.matches()
+                {
+                    tooltip.open.set(true);
+                }
+            }
+            on:focusout=move |_| {
+                if let Ok(res) = window().match_media("(pointer:fine)") && let Some(mqlist) = res
+                    && mqlist.matches()
+                {
+                    tooltip.open.set(false);
+                }
+            }
 
             {..global_attrs_1}
             {..global_attrs_2}

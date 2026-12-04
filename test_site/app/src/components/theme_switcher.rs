@@ -130,7 +130,7 @@ fn SelectTheme(selected_theme: RwSignal<String>) -> impl IntoView {
 }
 
 #[component]
-pub fn ThemeSwitcher() -> impl IntoView {
+pub fn ThemeSwitcher(side: RwSignal<String>) -> impl IntoView {
     let theme_context = expect_context::<ThemeProviderContext>();
     let prefers_dark = RwSignal::new(false);
     let selected_theme = RwSignal::new("neutral".to_string());
@@ -216,12 +216,10 @@ pub fn ThemeSwitcher() -> impl IntoView {
         })
     });
 
-    let sidebar_context = expect_context::<SidebarContext>();
-
     view! {
-        <span class="flex space-x-2">
+        <div class="flex space-x-2">
             <Show
-                when=move || { sidebar_context.side.get().as_str() == "right" }
+                when=move || { side.get().as_str() == "right" }
                 fallback=move || {
                     view! {
                         <SelectBase base />
@@ -236,6 +234,6 @@ pub fn ThemeSwitcher() -> impl IntoView {
                 <SelectTheme selected_theme />
             </Show>
 
-        </span>
+        </div>
     }
 }

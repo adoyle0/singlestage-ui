@@ -95,7 +95,7 @@ fn OuterSidebar(
     user: StoredValue<User>,
 ) -> impl IntoView {
     view! {
-        <Sidebar collapsible="icon" default_open=false>
+        <Sidebar collapsible="icon">
             <SidebarHeader>
                 <SidebarMenu>
                     <SidebarMenuItem>
@@ -123,10 +123,11 @@ fn OuterSidebar(
                                         <SidebarMenuItem>
                                             <SidebarMenuButton tooltip=item.title>
                                                 <Button class=(if is_active {
-                                                        "bg-(--sidebar-accent) text-(--sidebar-accent-foreground)"
-                                                    } else {
-                                                        ""
-                                                    }).to_string()>
+                                                    "bg-(--sidebar-accent) text-(--sidebar-accent-foreground)"
+                                                } else {
+                                                    ""
+                                                })
+                                                    .to_string()>
                                                     {
                                                         let icon = item.icon;
                                                         icon!(icon)
@@ -169,10 +170,16 @@ fn InnerSidebar(active: RwSignal<String>, mails: StoredValue<Vec<Mail>>) -> impl
                         <Switch class="shadow-none" />
                     </Label>
                 </div>
-                <Input placeholder="Type to search..." />
+                <Label label_for="search" class="sr-only">
+                    "Search"
+                </Label>
+                <InputGroup>
+                    <Input id="search" placeholder="Search..." />
+                    <InputGroupAddon>{icon!(icondata::LuSearch)}</InputGroupAddon>
+                </InputGroup>
             </SidebarHeader>
             <SidebarContent>
-                <SidebarGroup class="px-0">
+                <SidebarGroup>
                     <SidebarGroupContent>
                         <For
                             each=move || mails.get_value()
@@ -324,24 +331,16 @@ pub fn SidebarNestedExample() -> impl IntoView {
     let active = RwSignal::new(items.get_value()[0].title.clone());
 
     view! {
-        <SidebarProvider is_mobile>
+        <SidebarProvider class="h-[700px]" is_mobile modal=true open=false>
             <OuterSidebar active items user />
-            <SidebarProvider style="--sidebar-width: 300px">
+            <SidebarProvider class="h-[700px]" modal=true style="--sidebar-width: 300px">
                 <InnerSidebar active mails />
                 <SidebarInset>
-                    <header class="sticky top-0 flex shrink-0 items-center gap-2 border-b bg-background p-2">
+                    <header class="flex sticky inset-x-0 top-0 z-10 gap-2 items-center border-b bg-(--background) shrink-0 h-16 px-2">
                         <SidebarTrigger />
-                        <Separator orientation="vertical" class="mr-2 h-4" />
+                        <Separator orientation="vertical" class="mr-2 max-h-4" />
                         <Breadcrumb>
                             <BreadcrumbList>
-                                <Show when=move || !is_mobile.get()>
-                                    <BreadcrumbItem>
-                                        <BreadcrumbLink>
-                                            <Link>"All Inboxes"</Link>
-                                        </BreadcrumbLink>
-                                    </BreadcrumbItem>
-                                    <BreadcrumbSeparator />
-                                </Show>
                                 <BreadcrumbItem>
                                     <BreadcrumbPage>"Inbox"</BreadcrumbPage>
                                 </BreadcrumbItem>
@@ -349,8 +348,10 @@ pub fn SidebarNestedExample() -> impl IntoView {
                         </Breadcrumb>
                     </header>
                     <div class="flex flex-1 flex-col gap-4 p-4">
-                        <Skeleton class="h-24" />
-                        <Skeleton class="flex-1 md:min-h-min" />
+                        {(0..7)
+                            .into_iter()
+                            .map(|_| view! { <Skeleton class="h-24" /> })
+                            .collect_view()}
                     </div>
                 </SidebarInset>
             </SidebarProvider>

@@ -1,14 +1,15 @@
+// TODO: This should probably have a primitive shared with Button
+
 #[cfg(feature = "breadcrumb")]
 use crate::BreadcrumbLinkContext;
 
 #[cfg(feature = "input_group")]
 use crate::InputGroupContext;
 
-#[cfg(feature = "sheet")]
-use crate::SheetContext;
-
 #[cfg(feature = "sidebar")]
-use crate::SidebarMenuButtonContext;
+use crate::{SidebarContext, SidebarMenuButtonContext};
+
+use leptos::web_sys::MouseEvent;
 
 use crate::primitives::*;
 use leptos::prelude::*;
@@ -235,15 +236,34 @@ pub fn Link(
     #[cfg(not(feature = "input_group"))]
     let in_input_group: bool = false;
 
-    #[cfg(feature = "popover")]
-    let in_popover_menu_item: bool = use_context::<MenuItemContext>().is_some();
-    #[cfg(not(feature = "popover"))]
-    let in_popover_menu_item: bool = false;
-
     #[cfg(feature = "sidebar")]
     let in_sidebar_menu_button: bool = use_context::<SidebarMenuButtonContext>().is_some();
     #[cfg(not(feature = "sidebar"))]
     let in_sidebar_menu_button: bool = false;
+
+    #[cfg(not(feature = "popover"))]
+    let on_click = move |_ev: MouseEvent| {};
+    #[cfg(feature = "popover")]
+    let on_click = move |ev: MouseEvent| {
+        if let Some(trigger) = use_context::<TriggerContext>() {
+            match trigger.trigger_type {
+                TriggerType::Close | TriggerType::DialogCancel => {
+                    if let Some(popover) = use_context::<PopoverContext>() {
+                        popover.open.set(false);
+                    }
+                }
+                _ => {}
+            }
+        }
+        #[cfg(feature = "sidebar")]
+        if in_sidebar_menu_button
+            && let Some(sidebar) = use_context::<SidebarContext>()
+            && sidebar.is_mobile.get_untracked()
+            && !sidebar.modal.get_untracked()
+        {
+            sidebar.open.set(false);
+        }
+    };
 
     view! {
         <A
@@ -315,7 +335,7 @@ pub fn Link(
                             )
                         }
                         _ => {
-                            if as_child.get().unwrap_or_default() || in_popover_menu_item {
+                            if as_child.get().unwrap_or_default() {
                                 "".to_string()
                             } else if in_sidebar_menu_button {
                                 format!(
@@ -342,14 +362,8 @@ pub fn Link(
                     class.get().unwrap_or_default(),
                 )
             }
+            on:click=on_click
             href=move || href.get().unwrap_or_default()
-            on:click=move |_| {
-                #[cfg(feature = "sheet")]
-                if let Some(sheet) = use_context::<SheetContext>() && in_sidebar_menu_button {
-                    sheet.open.set(false);
-                }
-                return;
-            }
 
             {..global_attrs_1}
             {..global_attrs_2}

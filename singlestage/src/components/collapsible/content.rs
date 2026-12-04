@@ -1,4 +1,4 @@
-use crate::CollapsibleContext;
+use crate::{CollapsibleContext, primitives::*};
 use leptos::prelude::*;
 
 /// Contains the content of a collapsible menu.

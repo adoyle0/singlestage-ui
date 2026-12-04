@@ -181,6 +181,7 @@ pub fn Field(
         input_id: RwSignal::new(String::default()),
         invalid,
         label_id: RwSignal::new(String::default()),
+        orientation,
         required,
     };
 

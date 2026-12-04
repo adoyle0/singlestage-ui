@@ -71,7 +71,7 @@ pub fn App() -> impl IntoView {
                                 <ThemeSwitcher />
                             </div>
                         </header>
-                        <div class="my-8 mx-2 sm:mx-12 max-w-4xl">
+                        <div class="mt-8 my-8 mx-2 xl:mx-12">
                             <Routes fallback=NotFound>
                                 <Route path=StaticSegment("/") view=LandingPage />
                                 <Route path=StaticSegment("/introduction") view=Introduction />

@@ -290,7 +290,7 @@ pub fn Input(
         default.get()
     };
 
-    let on_input = move |ev: web_sys::Event| {
+    let on_input = move |ev: leptos::web_sys::Event| {
         let input_value = event_target_value(&ev);
 
         let val = match input_type.get_untracked().unwrap_or_default().as_str() {
@@ -472,24 +472,28 @@ pub fn Input(
             prop:default=update_default
             disabled=move || disabled.get()
             prop:disabled=move || disabled.get()
-            id={move || {
+            id={
                 #[cfg(feature = "field")]
                 if let Some(field) = use_context::<FieldContext>() {
                     if let Some(id) = id.get_untracked() {
                         field.input_id.set(id.clone());
-                        return Some(id);
+                        Some(id)
+                    } else {
+                        field.input_id.set(input_id.to_string());
+                        Some(input_id.to_string())
                     }
-                    field.input_id.set(input_id.to_string());
-                    return Some(input_id.to_string());
+                } else {
+                    None
                 }
+                #[cfg(not(feature = "field"))]
                 if let Some(id) = id.get_untracked() {
-                    return Some(id);
+                    Some(id)
+                } else if has_children {
+                    Some(input_id.to_string())
+                } else {
+                    None
                 }
-                if has_children {
-                    return Some(input_id.to_string());
-                }
-                return None;
-            }}
+            }
             node_ref=input_ref
             on:input=on_input
             required=move || required.get()

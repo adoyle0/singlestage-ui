@@ -16,9 +16,9 @@ pub use label::*;
 
 #[allow(unused)]
 #[cfg(feature = "popover")]
-pub mod popover_menu;
+pub mod popover;
 #[cfg(feature = "popover")]
-pub use popover_menu::*;
+pub use popover::*;
 
 #[cfg(feature = "button")]
 pub mod trigger;

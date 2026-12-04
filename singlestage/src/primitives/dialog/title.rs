@@ -1,4 +1,4 @@
-use super::DialogContext;
+use crate::primitives::*;
 use leptos::prelude::*;
 
 /// A title describing dialog content.
@@ -111,7 +111,7 @@ pub fn DialogTitlePrimitive(
     #[prop(optional, into)]
     translate: MaybeProp<String>,
 ) -> impl IntoView {
-    let dialog = expect_context::<DialogContext>();
+    let dialog = expect_context::<PopoverContext>();
 
     let global_attrs_1 = view! {
         <{..}
@@ -157,7 +157,7 @@ pub fn DialogTitlePrimitive(
             class=move || {
                 format!(
                     "{} {}",
-                    match dialog.alert {
+                    match dialog.modal.get_untracked() {
                         true => "singlestage-alert-dialog-title",
                         false => "singlestage-dialog-title",
                     },

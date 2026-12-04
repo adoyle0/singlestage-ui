@@ -74,7 +74,7 @@ pub fn App() -> impl IntoView {
                                 <Show
                                     when=move || side.get() == "left"
                                     fallback=move || {
-                                        view! { <ThemeSwitcher /> }
+                                        view! { <ThemeSwitcher side /> }
                                     }
                                 >
                                     <div>
@@ -97,7 +97,7 @@ pub fn App() -> impl IntoView {
                                 <Show
                                     when=move || side.get() == "right"
                                     fallback=move || {
-                                        view! { <ThemeSwitcher /> }
+                                        view! { <ThemeSwitcher side /> }
                                     }
                                 >
                                     <div>
@@ -120,7 +120,7 @@ pub fn App() -> impl IntoView {
                             </div>
                         </header>
 
-                        <main class="my-8 mx-2 sm:mx-12 max-w-4xl">
+                        <main class="my-8 mx-2 sm:mx-12">
                             {
                                 #[cfg(not(feature = "csr"))]
                                 // In csr mode the css file is sourced in index.html
@@ -135,14 +135,19 @@ pub fn App() -> impl IntoView {
                                 // TODO: Figure out why Trunk won't compile this
                                 // <Route path=StaticSegment("/all") view=DebugAll />
                                 <Route path=StaticSegment("/button") view=DebugButton />
+                                <Route path=StaticSegment("/button_group") view=DebugButtonGroup />
                                 <Route path=StaticSegment("/checkbox") view=DebugCheckbox />
                                 <Route path=StaticSegment("/context_menu") view=DebugContextMenu />
+                                <Route path=StaticSegment("/dialog") view=DebugDialog />
                                 <Route path=StaticSegment("/dropdown") view=DebugDropdown />
                                 <Route path=StaticSegment("/form_reset") view=DebugFormReset />
                                 <Route path=StaticSegment("/input") view=DebugInput />
                                 <Route path=StaticSegment("/label") view=DebugLabel />
+                                <Route path=StaticSegment("/popover") view=DebugPopover />
                                 <Route path=StaticSegment("/radio") view=DebugRadio />
                                 <Route path=StaticSegment("/select") view=DebugSelect />
+                                <Route path=StaticSegment("/sheet") view=DebugSheet />
+                                <Route path=StaticSegment("/sidebar") view=DebugSidebar />
                                 <Route path=StaticSegment("/slider") view=DebugSlider />
                                 <Route path=StaticSegment("/textarea") view=DebugTextarea />
                                 <Route path=StaticSegment("/toggle") view=DebugToggle />

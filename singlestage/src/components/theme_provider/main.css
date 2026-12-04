@@ -54,6 +54,7 @@
   /* Base stuff */
   :root {
     --sidebar-width: 16rem;
+    --sidebar-width-icon: 3rem;
     --sidebar-mobile-width: 18rem;
     --scrollbar-track: transparent;
     --scrollbar-width: 6px;

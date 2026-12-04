@@ -28,6 +28,7 @@ docs_macro = { path = "../docs_macro" }
 tokio = { workspace = true, features = ["rt-multi-thread"], optional = true }
 tower = { workspace = true, optional = true }
 tower-http = { workspace = true, optional = true }
+uuid = { workspace = true }
 wasm-bindgen = { workspace = true, optional = true }
 web-sys = { version = "*", features = ["MediaQueryList", "HtmlDocument"] }
 

@@ -1,18 +1,47 @@
 @layer components {
   .singlestage-sidebar-wrapper {
     @apply flex
-    min-h-svh
-    w-full;
+    grow
+    h-dvh
+    min-h-0
+    overflow-auto;
 
     &:has(> .singlestage-sidebar-variant-inset) {
       @apply bg-sidebar;
     }
+
+    &:not(:has(> .singlestage-sidebar-collapsible-icon)) {
+      @apply min-w-(--sidebar-width);
+    }
+
+    &:has(> .singlestage-sidebar-collapsible-icon) {
+      @apply min-w-(--sidebar-width-icon);
+    }
   }
 
   .singlestage-sidebar {
-    @apply hidden
-    min-[48rem]:block
-    text-sidebar-foreground;
+    transition-timing-function: var(--transition-timing-function);
+    transition: all var(--transition-duration) allow-discrete;
+
+    @apply h-full
+    max-h-full
+    max-w-(--sidebar-width)
+    min-h-0
+    min-w-(--sidebar-width)
+    sticky
+    text-sidebar-foreground
+    z-10;
+
+    &:not(.initialized) {
+      @apply hidden
+      min-[48rem]:block;
+    }
+  }
+
+  .singlestage-sidebar-inset {
+    @apply grow
+    min-h-0
+    overflow-auto;
   }
 
   .singlestage-sidebar-mobile {
@@ -26,57 +55,31 @@
     }
   }
 
-  .singlestage-sidebar-gap {
-    @apply bg-transparent
-    relative
-    w-(--sidebar-width);
-  }
-
-  .singlestage-sidebar-container {
-    @apply duration-200
-    ease-linear
-    sticky /* fixed */
-    h-svh
-    hidden
-    inset-y-0
-    md:flex
-    transition-[left,right,width]
-    w-(--sidebar-width)
-    z-10;
-  }
-
   .singlestage-sidebar-inner {
     @apply flex
     flex-col
-    size-full;
+    max-h-full
+    min-h-full;
   }
 
   .singlestage-sidebar-rail {
+    transition-timing-function: var(--transition-timing-function);
+    transition: all var(--transition-duration) allow-discrete;
     @apply absolute
-    ease-linear
-    hidden
     inset-y-0
     ltr:-translate-x-1/2
     rtl:-translate-x-1/2
-    sm:flex
-    transition-all
     w-4
     z-20;
 
     &::after {
       @apply absolute
+      content-['']
       inset-y-0
       start-1/2
-      w-[2px];
+      w-[2px]
+      z-20;
     }
-  }
-
-  .singlestage-sidebar-inset {
-    @apply flex
-    flex-1
-    flex-col
-    relative
-    w-full;
   }
 
   .singlestage-sidebar-header {
@@ -98,13 +101,13 @@
     flex-1
     flex-col
     min-h-0
+    max-h-full
     overflow-auto;
   }
 
   .singlestage-sidebar-group {
     @apply flex
     flex-col
-    min-w-0
     relative
     w-full;
   }
@@ -270,6 +273,9 @@
   }
 
   .singlestage-sidebar-collapsible-icon {
+    @apply max-w-(--sidebar-width-icon)
+    min-w-(--sidebar-width-icon);
+
     .singlestage-sidebar-content {
       @apply overflow-hidden;
     }
@@ -306,49 +312,29 @@
 
   .singlestage-sidebar-variant-floating,
   .singlestage-sidebar-variant-inset {
-    .singlestage-sidebar-container {
-      @apply p-2;
-    }
+    @apply p-2;
 
     &.singlestage-sidebar-collapsible-icon {
-      .singlestage-sidebar-gap {
-        @apply w-[calc(var(--sidebar-width-icon)+(--spacing(4)))];
-      }
-
-      .singlestage-sidebar-container {
-        @apply w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)];
-      }
+      @apply w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)];
     }
   }
 
   .singlestage-sidebar-variant-sidebar {
     &.singlestage-sidebar-collapsible-icon {
-      .singlestage-sidebar-container {
-        @apply w-(--sidebar-width-icon);
-      }
-
-      .singlestage-sidebar-gap {
-        @apply w-(--sidebar-width-icon);
-      }
+      @apply w-(--sidebar-width-icon);
     }
 
     &.singlestage-sidebar-side-left {
-      .singlestage-sidebar-container {
-        @apply border-r;
-      }
+      @apply border-r;
     }
 
     &.singlestage-sidebar-side-right {
-      .singlestage-sidebar-container {
-        @apply border-l;
-      }
+      @apply border-l;
     }
   }
 
   .singlestage-sidebar-side-left {
-    .singlestage-sidebar-container {
-      @apply left-0;
-    }
+    @apply left-0;
 
     .singlestage-sidebar-rail {
       @apply -right-4
@@ -363,13 +349,7 @@
   }
 
   .singlestage-sidebar-side-right {
-    .singlestage-sidebar-container {
-      @apply right-0;
-    }
-
-    .singlestage-sidebar-gap {
-      @apply rotate-180;
-    }
+    @apply right-0;
 
     .singlestage-sidebar-rail {
       @apply cursor-e-resize
@@ -384,9 +364,9 @@
   }
 
   .singlestage-sidebar-collapsible-offcanvas {
-    .singlestage-sidebar-gap {
-      @apply w-0;
-    }
+    @apply relative
+    min-w-0
+    max-w-0;
 
     .singlestage-sidebar-rail {
       @apply translate-x-0;
@@ -401,10 +381,7 @@
     }
 
     &.singlestage-sidebar-side-left {
-      .singlestage-sidebar-container {
-        @apply fixed
-        left-[calc(var(--sidebar-width)*-1)];
-      }
+      @apply left-[calc(var(--sidebar-width)*-1)];
 
       .singlestage-sidebar-rail {
         @apply -right-2;
@@ -412,10 +389,7 @@
     }
 
     &.singlestage-sidebar-side-right {
-      .singlestage-sidebar-container {
-        @apply fixed
-        right-[calc(var(--sidebar-width)*-1)];
-      }
+      @apply right-[calc(var(--sidebar-width)*-1)];
 
       .singlestage-sidebar-rail {
         @apply -left-2;
@@ -425,8 +399,7 @@
 
   .singlestage-sidebar-menu-item,
   .singlestage-sidebar-menu-sub-item {
-    > .singlestage-tooltip,
-    > .singlestage-collapsible > .singlestage-tooltip {
+    > .singlestage-tooltip {
       @apply block
       w-full;
     }

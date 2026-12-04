@@ -31,7 +31,7 @@ fn VersionSwitcher(versions: StoredValue<Vec<String>>) -> impl IntoView {
                             </Button>
                         </SidebarMenuButton>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent class="min-w-58" align="center" side="bottom">
+                    <DropdownMenuContent class="min-w-58" align="end" side="bottom">
                         <For
                             each=move || versions.get_value()
                             key=|version| version.clone()
@@ -66,17 +66,13 @@ fn SearchForm() -> impl IntoView {
     view! {
         <form>
             <SidebarGroup class="py-0">
-                <SidebarGroupContent class="relative">
+                <SidebarGroupContent>
                     <Label label_for="search" class="sr-only">
                         "Search"
                     </Label>
                     <InputGroup>
-                        <Input id="search" placeholder="Search the docs..." class="pl-8" />
-                        <InputGroupAddon>
-                            {icon!(
-                                icondata::LuSearch, class="pointer-events-none absolute top-1/2 left-2 size-4 -translate-y-1/2 opacity-50 select-none"
-                            )}
-                        </InputGroupAddon>
+                        <Input id="search" placeholder="Search the docs..." />
+                        <InputGroupAddon>{icon!(icondata::LuSearch)}</InputGroupAddon>
                     </InputGroup>
                 </SidebarGroupContent>
             </SidebarGroup>
@@ -242,8 +238,8 @@ fn AppSidebar() -> impl IntoView {
             </SidebarHeader>
             <SidebarContent>
                 <For each=move || nav_main.get_value() key=|item| item.title.clone() let(item)>
-                    <Collapsible open=true title=item.title.clone()>
-                        <SidebarGroup>
+                    <Collapsible open=true>
+                        <SidebarGroup title=item.title.clone()>
                             <CollapsibleTrigger>
                                 <SidebarMenuButton>
                                     <Button class="aria-expanded:[&_svg:last-child]:rotate-90">
@@ -282,25 +278,15 @@ fn AppSidebar() -> impl IntoView {
 
 #[component]
 pub fn SidebarCollapsibleSectionsExample() -> impl IntoView {
-    let is_mobile = RwSignal::new(false);
-
     view! {
-        <SidebarProvider is_mobile>
+        <SidebarProvider class="h-[700px]" modal=true>
             <AppSidebar />
             <SidebarInset>
-                <header class="flex h-16 shrink-0 items-center gap-2 border-b px-2">
+                <header class="flex sticky inset-x-0 top-0 z-10 gap-2 items-center border-b bg-(--background) shrink-0 h-16 px-2">
                     <SidebarTrigger />
-                    <Separator orientation="vertical" class="mr-2 h-4" />
+                    <Separator orientation="vertical" class="mr-2 max-h-4" />
                     <Breadcrumb>
                         <BreadcrumbList>
-                            <Show when=move || !is_mobile.get()>
-                                <BreadcrumbItem>
-                                    <BreadcrumbLink>
-                                        <Link>"Build Your Application"</Link>
-                                    </BreadcrumbLink>
-                                </BreadcrumbItem>
-                                <BreadcrumbSeparator />
-                            </Show>
                             <BreadcrumbItem>
                                 <BreadcrumbPage>"Data Fetching"</BreadcrumbPage>
                             </BreadcrumbItem>
@@ -313,7 +299,7 @@ pub fn SidebarCollapsibleSectionsExample() -> impl IntoView {
                         <Skeleton class="aspect-video" />
                         <Skeleton class="aspect-video" />
                     </div>
-                    <Skeleton class="flex-1 md:min-h-min" />
+                    {(0..7).into_iter().map(|_| view! { <Skeleton class="h-24" /> }).collect_view()}
                 </div>
             </SidebarInset>
         </SidebarProvider>

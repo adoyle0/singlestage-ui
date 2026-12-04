@@ -156,27 +156,16 @@ pub fn DropdownMenuSeparator(
         />
     };
 
-    if let Some(children) = children {
-        view! {
-            <Separator
-                orientation
+    view! {
+        <hr
+            class=move || {
+                format!("singlestage-dropdown-menu-separator {}", class.get().unwrap_or_default())
+            }
+            role="separator"
 
-                {..global_attrs_1}
-                {..global_attrs_2}
-            >
-                {children()}
-            </Separator>
-        }
-        .into_any()
-    } else {
-        view! {
-            <Separator
-                orientation
-
-                {..global_attrs_1}
-                {..global_attrs_2}
-            />
-        }
-        .into_any()
+            {..global_attrs_1}
+            {..global_attrs_2}
+        />
+        {children.map(|c| c())}
     }
 }

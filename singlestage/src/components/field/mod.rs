@@ -37,7 +37,7 @@ mod separator;
 pub use separator::*;
 
 use crate::Reactive;
-use leptos::prelude::RwSignal;
+use leptos::prelude::{MaybeProp, RwSignal};
 
 #[derive(Clone)]
 pub(crate) struct FieldContext {
@@ -47,6 +47,7 @@ pub(crate) struct FieldContext {
     pub input_id: RwSignal<String>,
     pub invalid: Reactive<bool>,
     pub label_id: RwSignal<String>,
+    pub orientation: MaybeProp<String>,
     pub required: Reactive<bool>,
 }
 
