@@ -13,19 +13,19 @@ pub fn PaymentMethod() -> impl IntoView {
                 <form class="grid gap-6 form">
                     <RadioGroup name="payment-method-type" class="grid-cols-3 gap-4">
                         <Label class="flex flex-col justify-between items-center p-4 text-sm font-medium leading-none rounded-md border-2 border-(--muted) has-checked:border-(--primary) hover:bg-(--muted)">
-                            <Radio value="card" class="!hidden" />
+                            <Radio value="card" class="hidden" />
                             {icon!(icondata::FiCreditCard, class="mb-3 size-6")}
                             "Card"
                         </Label>
 
                         <Label class="flex flex-col justify-between items-center p-4 text-sm font-medium leading-none rounded-md border-2 border-(--muted) has-checked:border-(--primary) hover:bg-(--muted)">
-                            <Radio value="paypal" class="!hidden" />
+                            <Radio value="paypal" class="hidden" />
                             {icon!(icondata::FaPaypalBrands, class="mb-3 size-6")}
                             "Paypal"
                         </Label>
 
                         <Label class="flex flex-col justify-between items-center p-4 text-sm font-medium leading-none rounded-md border-2 text-nowrap border-(--muted) has-checked:border-(--primary) hover:bg-(--muted)">
-                            <Radio value="apple" class="!hidden" />
+                            <Radio value="apple" class="hidden" />
                             {icon!(icondata::FaAppleBrands, class="mb-3 size-6")}
                             "Apple Pay"
                         </Label>
