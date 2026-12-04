@@ -4,7 +4,7 @@ use singlestage::*;
 #[component]
 pub fn DialogExample() -> impl IntoView {
     view! {
-        <Dialog class="sm:max-w-sm">
+        <Dialog>
             <DialogTrigger>
                 <Button variant="outline">"Open Dialog"</Button>
             </DialogTrigger>

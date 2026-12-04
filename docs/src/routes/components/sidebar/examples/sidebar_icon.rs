@@ -46,7 +46,7 @@ fn TeamSwitcher(teams: StoredValue<Vec<Team>>) -> impl IntoView {
                             </Button>
                         </SidebarMenuButton>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent class="min-w-58 rounded-lg" side="bottom" align="center">
+                    <DropdownMenuContent class="min-w-58 rounded-lg" side="bottom" align="start">
                         <DropdownMenuLabel class="text-xs text-muted-foreground">
                             "Teams"
                         </DropdownMenuLabel>
@@ -270,7 +270,7 @@ fn NavUser(user: StoredValue<User>) -> impl IntoView {
                             </Button>
                         </SidebarMenuButton>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent class="min-w-58 rounded-lg" align="center" side="top">
+                    <DropdownMenuContent class="min-w-58" align="start" side="top">
                         <DropdownMenuLabel class="p-0 font-normal">
                             <div class="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
                                 <Avatar class="h-8 w-8 rounded-lg">
@@ -469,9 +469,9 @@ pub fn SidebarIconExample() -> impl IntoView {
         <SidebarProvider class="h-[700px]" modal=true>
             <AppSidebar />
             <SidebarInset>
-                <header class="flex sticky inset-x-0 top-0 z-10 gap-2 items-center border-b bg-(--background) shrink-0 h-16 p-2">
+                <header class="flex sticky inset-x-0 top-0 z-10 gap-2 items-center border-b bg-(--background) shrink-0 h-16 px-2">
                     <SidebarTrigger />
-                    <Separator orientation="vertical" class="mr-2 h-4" />
+                    <Separator orientation="vertical" class="mr-2 max-h-4" />
                     <Breadcrumb>
                         <BreadcrumbList>
                             <BreadcrumbItem>

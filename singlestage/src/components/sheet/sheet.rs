@@ -5,7 +5,10 @@ use leptos::{context::Provider, prelude::*};
 #[component]
 pub fn Sheet(
     children: Children,
-    #[prop(optional, into)] modal: Reactive<bool>,
+    /// Set whether or not this popover should be modal meaning it can't be light dismissed
+    /// Use this along with the `open` signal for a manually managed popover
+    #[prop(optional, into)]
+    modal: Reactive<bool>,
     #[prop(optional, into)] open: Reactive<bool>,
 ) -> impl IntoView {
     let context = PopoverContext {

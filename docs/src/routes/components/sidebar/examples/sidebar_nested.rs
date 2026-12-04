@@ -170,7 +170,13 @@ fn InnerSidebar(active: RwSignal<String>, mails: StoredValue<Vec<Mail>>) -> impl
                         <Switch class="shadow-none" />
                     </Label>
                 </div>
-                <Input placeholder="Type to search..." />
+                <Label label_for="search" class="sr-only">
+                    "Search"
+                </Label>
+                <InputGroup>
+                    <Input id="search" placeholder="Search..." />
+                    <InputGroupAddon>{icon!(icondata::LuSearch)}</InputGroupAddon>
+                </InputGroup>
             </SidebarHeader>
             <SidebarContent>
                 <SidebarGroup>
@@ -330,9 +336,9 @@ pub fn SidebarNestedExample() -> impl IntoView {
             <SidebarProvider class="h-[700px]" modal=true style="--sidebar-width: 300px">
                 <InnerSidebar active mails />
                 <SidebarInset>
-                    <header class="flex sticky bg-(--background) h-16 shrink-0 items-center gap-2 border-b px-2">
+                    <header class="flex sticky inset-x-0 top-0 z-10 gap-2 items-center border-b bg-(--background) shrink-0 h-16 px-2">
                         <SidebarTrigger />
-                        <Separator orientation="vertical" class="mr-2 h-4" />
+                        <Separator orientation="vertical" class="mr-2 max-h-4" />
                         <Breadcrumb>
                             <BreadcrumbList>
                                 <BreadcrumbItem>

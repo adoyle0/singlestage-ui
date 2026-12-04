@@ -36,12 +36,10 @@ alert dialog."""
 [[references]]
 name = "AlertDialog"
 description = "Contains all the parts of a Dialog component."
-extra = """Implements <a class="singlestage-link" \
-href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes">global</a> \
-and <a class="singlestage-link" \
-href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog#attributes">dialog</a> \
-attributes."""
 attrs = [
+  { attr = "modal", attr_type = "bool", default = "false", description = """Set whether or not \
+    this popover should be modal meaning it can't be light dismissed Use this along with the \
+    `open` signal for a manually managed popover.""" },
   { attr = "open", attr_type = "bool", default = "false", description = """Reactive signal that \
     can remotely control the open state of the popover **but is not coupled to the actual open \
     state of the popover**""" },
@@ -50,17 +48,11 @@ attrs = [
 [[references]]
 name = "AlertDialogAction"
 description = "Wraps a button that the user presses to acknowledge the dialog."
-extra = """Implements <a class="singlestage-link" \
-href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes">global</a> \
-attributes."""
 attrs = []
 
 [[references]]
 name = "AlertDialogCancel"
 description = "Wraps a button that the user presses to dismiss the dialog."
-extra = """Implements <a class="singlestage-link" \
-href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes">global</a> \
-attributes."""
 attrs = []
 
 [[references]]
@@ -68,6 +60,8 @@ name = "AlertDialogContent"
 description = "Contains content to be rendered in the main body of the dialog."
 extra = """Implements <a class="singlestage-link" \
 href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes">global</a> \
+and <a class="singlestage-link" \
+href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog#attributes">dialog</a> \
 attributes."""
 attrs = [
   { attr = "close_button", attr_type = "bool", default = "false", description = """Toggles \

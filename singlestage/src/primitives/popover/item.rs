@@ -6,8 +6,8 @@ use crate::Radio;
 
 use super::MenuSubContext;
 use crate::{Button, Reactive, primitives::*};
+use leptos::prelude::*;
 use leptos::web_sys::{MouseEvent, TouchEvent};
-use leptos::{context::Provider, prelude::*};
 
 #[derive(Clone, Copy)]
 pub enum MenuItemPrimitiveType {

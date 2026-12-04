@@ -115,6 +115,7 @@ pub fn AppSidebar() -> impl IntoView {
                     "Buy me a coffee"
                 </Link>
             </SidebarFooter>
+            <SidebarRail />
         </Sidebar>
     }
 }

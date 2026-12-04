@@ -62,7 +62,7 @@ pub fn ThemeProviderInner(
     // TODO: Consider slicing up the base theme and merging everything to reduce css
     // bloat/duplication
     view! {
-        <style id="singlestage">{CSS}</style>
+        <Style id="singlestage">{CSS}</Style>
         <style
             id="theme-base"
             nonce=request_nonce()

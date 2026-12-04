@@ -31,7 +31,7 @@ fn VersionSwitcher(versions: StoredValue<Vec<String>>) -> impl IntoView {
                             </Button>
                         </SidebarMenuButton>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent class="min-w-58" align="center" side="bottom">
+                    <DropdownMenuContent class="min-w-58" align="end" side="bottom">
                         <For
                             each=move || versions.get_value()
                             key=|version| version.clone()
@@ -248,7 +248,6 @@ fn AppSidebar() -> impl IntoView {
                     </SidebarMenu>
                 </SidebarGroup>
             </SidebarContent>
-            <SidebarRail />
         </Sidebar>
     }
 }
@@ -259,9 +258,9 @@ pub fn SidebarFloatingSubmenusExample() -> impl IntoView {
         <SidebarProvider class="h-[700px]" modal=true>
             <AppSidebar />
             <SidebarInset>
-                <header class="flex sticky bg-(--background) h-16 shrink-0 items-center gap-2 border-b px-2">
+                <header class="flex sticky inset-x-0 top-0 z-10 gap-2 items-center bg-(--background) shrink-0 h-16 px-2">
                     <SidebarTrigger />
-                    <Separator orientation="vertical" class="mr-2 h-4" />
+                    <Separator orientation="vertical" class="mr-2 max-h-4" />
                     <Breadcrumb>
                         <BreadcrumbList>
                             <BreadcrumbItem>

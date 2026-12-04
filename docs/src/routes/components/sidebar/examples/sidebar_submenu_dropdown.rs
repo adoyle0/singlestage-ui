@@ -31,7 +31,7 @@ fn VersionSwitcher(versions: StoredValue<Vec<String>>) -> impl IntoView {
                             </Button>
                         </SidebarMenuButton>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent class="min-w-58" align="center" side="bottom">
+                    <DropdownMenuContent class="min-w-58" align="end" side="bottom">
                         <For
                             each=move || versions.get_value()
                             key=|version| version.clone()
@@ -260,8 +260,10 @@ fn AppSidebar() -> impl IntoView {
                                             key=|item| item.title.clone()
                                             let(item)
                                         >
-                                            <DropdownMenuItem>
-                                                <Link href={item.url}>{item.title}</Link>
+                                            <DropdownMenuItem as_child=true>
+                                                <Link as_child=true href={item.url}>
+                                                    {item.title}
+                                                </Link>
                                             </DropdownMenuItem>
                                         </For>
                                     </DropdownMenuContent>
@@ -289,9 +291,9 @@ pub fn SidebarSubmenuDropdownExample() -> impl IntoView {
         <SidebarProvider class="h-[700px]" is_mobile modal=true>
             <AppSidebar />
             <SidebarInset>
-                <header class="flex sticky bg-(--background) h-16 shrink-0 items-center gap-2 border-b px-2">
+                <header class="flex sticky inset-x-0 top-0 z-10 gap-2 items-center border-b bg-(--background) shrink-0 h-16 px-2">
                     <SidebarTrigger />
-                    <Separator orientation="vertical" class="mr-2 h-4" />
+                    <Separator orientation="vertical" class="mr-2 max-h-4" />
                     <Breadcrumb>
                         <BreadcrumbList>
                             <BreadcrumbItem>

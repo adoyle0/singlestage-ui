@@ -11,7 +11,10 @@ pub fn MenuSubPrimitive(
     /// coupled to the actual open state of the popover**
     #[prop(optional, into)]
     open: Reactive<bool>,
-    #[prop(optional, into)] modal: Reactive<bool>,
+    /// Set whether or not this popover should be modal meaning it can't be light dismissed
+    /// Use this along with the `open` signal for a manually managed popover
+    #[prop(optional, into)]
+    modal: Reactive<bool>,
 ) -> impl IntoView {
     let context = MenuSubContext {
         open,

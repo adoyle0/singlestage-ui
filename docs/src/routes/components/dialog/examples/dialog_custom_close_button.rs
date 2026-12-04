@@ -4,7 +4,7 @@ use singlestage::*;
 #[component]
 pub fn DialogCustomCloseButtonExample() -> impl IntoView {
     view! {
-        <Dialog class="sm:max-w-md">
+        <Dialog>
             <DialogTrigger>
                 <Button variant="outline">"Share"</Button>
             </DialogTrigger>
