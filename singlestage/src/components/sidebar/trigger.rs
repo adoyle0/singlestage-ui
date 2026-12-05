@@ -10,63 +10,54 @@ pub fn SidebarTrigger(#[prop(optional)] children: Option<Children>) -> impl Into
     let sidebar = expect_context::<PopoverContext>();
 
     if let Some(children) = children {
-        return view! { <TriggerPrimitive trigger_type=TriggerType::Dialog>{children()}</TriggerPrimitive> }.into_any();
+        return view! { <TriggerPrimitive trigger_type=TriggerType::Sidebar>{children()}</TriggerPrimitive> }.into_any();
     }
 
     let button = view! {
-        <Button
-            aria_controls=sidebar.target_id
-            command="toggle-popover"
-            commandfor=sidebar.target_id
-            on:click=move |ev| {
-                ev.prevent_default();
-                sidebar.open.set(!sidebar.open.get_untracked());
-            }
-            popovertarget=sidebar.target_id
-            size="sm-icon"
-            variant="ghost"
-        >
-            {move || match sidebar.side.get().as_str() {
-                "left" => {
-                    view! {
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="24"
-                            height="24"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                        >
-                            <rect width="18" height="18" x="3" y="3" rx="2" />
-                            <path d="M9 3v18" />
-                        </svg>
+        <TriggerPrimitive trigger_type=TriggerType::Sidebar>
+            <Button size="sm-icon" variant="ghost">
+                {move || match sidebar.side.get().as_str() {
+                    "left" => {
+                        view! {
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <rect width="18" height="18" x="3" y="3" rx="2" />
+                                <path d="M9 3v18" />
+                            </svg>
+                        }
+                            .into_any()
                     }
-                        .into_any()
-                }
-                &_ => {
-                    view! {
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="24"
-                            height="24"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                        >
-                            <rect width="18" height="18" x="3" y="3" rx="2" />
-                            <path d="M15 3v18" />
-                        </svg>
+                    &_ => {
+                        view! {
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <rect width="18" height="18" x="3" y="3" rx="2" />
+                                <path d="M15 3v18" />
+                            </svg>
+                        }
+                            .into_any()
                     }
-                        .into_any()
-                }
-            }}
-        </Button>
+                }}
+            </Button>
+        </TriggerPrimitive>
     };
 
     #[cfg(feature = "tooltip")]

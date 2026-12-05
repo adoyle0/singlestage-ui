@@ -1,7 +1,7 @@
 #[cfg(feature = "sidebar")]
 use crate::SidebarMenuButtonContext;
 
-use crate::{Reactive, primitives::*};
+use crate::{Reactive, TooltipContext, primitives::*};
 use leptos::prelude::*;
 
 /// Contains the content displayed within the tooltip popover.
@@ -122,7 +122,7 @@ pub fn TooltipContent(
     #[prop(optional, into)]
     translate: MaybeProp<String>,
 ) -> impl IntoView {
-    let tooltip = expect_context::<PopoverContext>();
+    let tooltip = expect_context::<TooltipContext>();
     let content_ref = NodeRef::<leptos::html::Div>::new();
 
     Effect::new(move || {

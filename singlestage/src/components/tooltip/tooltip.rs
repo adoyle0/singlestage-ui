@@ -1,6 +1,13 @@
 use crate::{Reactive, primitives::*};
 use leptos::{context::Provider, prelude::*};
 
+#[derive(Clone, Default)]
+pub(crate) struct TooltipContext {
+    pub open: Reactive<bool>,
+    pub modal: Reactive<bool>,
+    pub trigger_id: Reactive<String>,
+}
+
 /// A popup that displays information related to an element when the element receives keyboard
 /// focus or the mouse hovers over it.
 #[component]
@@ -16,7 +23,7 @@ pub fn Tooltip(
     #[prop(optional, into)]
     open: Reactive<bool>,
 ) -> impl IntoView {
-    let context = PopoverContext {
+    let context = TooltipContext {
         modal,
         open,
         ..Default::default()

@@ -1,4 +1,4 @@
-use crate::primitives::*;
+use crate::{TooltipContext, primitives::*};
 use leptos::prelude::*;
 
 /// Wraps the triggering element and opens the tooltip when hovered.
@@ -149,7 +149,7 @@ pub fn TooltipTrigger(
         />
     };
 
-    let tooltip = expect_context::<PopoverContext>();
+    let tooltip = expect_context::<TooltipContext>();
 
     let trigger_id = id.get().unwrap_or(uuid::Uuid::new_v4().to_string());
     tooltip.trigger_id.set(trigger_id.clone());

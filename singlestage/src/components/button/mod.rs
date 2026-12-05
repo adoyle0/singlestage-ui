@@ -15,6 +15,9 @@ use crate::InputGroupContext;
 #[cfg(feature = "sidebar")]
 use crate::{SidebarContext, SidebarMenuButtonContext};
 
+#[cfg(feature = "tooltip")]
+use crate::TooltipContext;
+
 use crate::{Reactive, primitives::*};
 use leptos::prelude::*;
 use leptos::web_sys::MouseEvent;
@@ -321,6 +324,11 @@ pub fn Button(
                     let collapsible = expect_context::<CollapsibleContext>();
                     collapsible.open.set(!collapsible.open.get_untracked());
                 }
+                #[cfg(feature = "sidebar")]
+                TriggerType::Sidebar => {
+                    let sidebar = expect_context::<SidebarContext>();
+                    sidebar.open.set(!sidebar.open.get_untracked());
+                }
                 TriggerType::Menu | TriggerType::Dialog | TriggerType::Popover => {
                     if let Some(popover) = use_context::<PopoverContext>()
                         && popover.modal.get_untracked()
@@ -536,6 +544,7 @@ pub fn Button(
                 } else if let Some(target) = use_context::<TriggerContext>() {
                     match target.trigger_type {
                         TriggerType::Dialog => Some("show-modal".to_string()),
+                        TriggerType::Sidebar => Some("toggle-popover".to_string()),
                         TriggerType::Close | TriggerType::DialogCancel => Some("close".to_string()),
                         _ => None,
                     }
@@ -548,7 +557,10 @@ pub fn Button(
                 #[cfg(feature = "popover")]
                 if let Some(trigger) = use_context::<TriggerContext>() {
                     match trigger.trigger_type {
-                        TriggerType::Dialog | TriggerType::Close | TriggerType::DialogCancel => {
+                        TriggerType::Dialog
+                        | TriggerType::Close
+                        | TriggerType::DialogCancel
+                        | TriggerType::Sidebar => {
                             if let Some(popover) = use_context::<PopoverContext>()
                                 && !popover.modal.get()
                             {
@@ -594,6 +606,7 @@ pub fn Button(
                 if let Some(trigger) = use_context::<TriggerContext>() {
                     match trigger.trigger_type {
                         TriggerType::Collapsible => None,
+                        TriggerType::Sidebar => None,
                         _ => {
                             if let Some(popover) = use_context::<PopoverContext>()
                                 && !popover.modal.get()

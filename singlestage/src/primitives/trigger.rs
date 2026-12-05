@@ -10,6 +10,7 @@ pub(crate) enum TriggerType {
     DialogCancel,
     Menu,
     Popover,
+    Sidebar,
 }
 
 #[derive(Clone, Default)]
