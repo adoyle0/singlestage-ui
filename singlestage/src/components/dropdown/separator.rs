@@ -1,8 +1,16 @@
+use crate::Separator;
 use leptos::prelude::*;
 
 /// Visually separates groups of menu items.
 #[component]
 pub fn DropdownMenuSeparator(
+    #[prop(optional)] children: Option<Children>,
+
+    /// Specify the orientation of the separator
+    /// Accepted values: `"vertical"` | `"horizontal"` (default)
+    #[prop(optional, into)]
+    orientation: MaybeProp<String>,
+
     // GLOBAL ATTRIBUTES
     //
     /// A space separated list of keys to focus this element. The first key available on the user's
@@ -84,6 +92,9 @@ pub fn DropdownMenuSeparator(
     /// Designate an element as a popover element.
     #[prop(optional, into)]
     popover: MaybeProp<String>,
+    /// Define the semantic meaning of content.
+    #[prop(optional, into)]
+    role: MaybeProp<String>,
     /// Assigns a slot to an element.
     #[prop(optional, into)]
     slot: MaybeProp<String>,
@@ -110,6 +121,7 @@ pub fn DropdownMenuSeparator(
             accesskey=move || accesskey.get()
             autocapitalize=move || autocapitalize.get()
             autofocus=move || autofocus.get()
+            class=move || class.get()
             contenteditable=move || contenteditable.get()
             dir=move || dir.get()
             draggable=move || draggable.get()
@@ -134,6 +146,7 @@ pub fn DropdownMenuSeparator(
             nonce=move || nonce.get()
             part=move || part.get()
             popover=move || popover.get()
+            role=move || role.get()
             slot=move || slot.get()
             spellcheck=move || spellcheck.get()
             style=move || style.get()
@@ -153,5 +166,6 @@ pub fn DropdownMenuSeparator(
             {..global_attrs_1}
             {..global_attrs_2}
         />
+        {children.map(|c| c())}
     }
 }

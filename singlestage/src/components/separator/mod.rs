@@ -1,11 +1,18 @@
+#[cfg(feature = "item")]
+use crate::ItemContext;
+
+use crate::primitives::*;
 use leptos::prelude::*;
 
-/// The separator.
+/// Visually or semantically separates content.
 #[component]
 pub fn Separator(
-    /// Toggle whether or not the separator should display vertically.
+    #[prop(optional)] children: Option<Children>,
+
+    /// Specify the orientation of the separator
+    /// Accepted values: `"vertical"` | `"horizontal"` (default)
     #[prop(optional, into)]
-    vertical: MaybeProp<bool>,
+    orientation: MaybeProp<String>,
 
     // GLOBAL ATTRIBUTES
     //
@@ -117,7 +124,6 @@ pub fn Separator(
             accesskey=move || accesskey.get()
             autocapitalize=move || autocapitalize.get()
             autofocus=move || autofocus.get()
-            // class=move || class.get()
             contenteditable=move || contenteditable.get()
             dir=move || dir.get()
             draggable=move || draggable.get()
@@ -154,16 +160,20 @@ pub fn Separator(
 
     view! {
         <div
-            class=move || format!("singlestage-separator {}", class.get().unwrap_or_default())
-            data-orientation=match vertical.get().unwrap_or_default() {
-                false => "horizontal",
-                true => "vertical",
+            class=move || {
+                format!(
+                    "singlestage-separator {} {}",
+                    match orientation.get().unwrap_or_default().as_str() {
+                        "vertical" => "singlestage-separator-vertical",
+                        _ => "singlestage-separator-horizontal",
+                    },
+                    class.get().unwrap_or_default(),
+                )
             }
-                .to_string()
-            data-slot="separator"
 
             {..global_attrs_1}
             {..global_attrs_2}
         ></div>
+        {children.map(|c| c())}
     }
 }

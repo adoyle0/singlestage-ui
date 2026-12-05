@@ -1,11 +1,15 @@
+use crate::Separator;
 use leptos::prelude::*;
 
-/// Separates Item content.
+/// Visual divider to separate sections inside an Item. Accepts optional inline content.
 #[component]
 pub fn ItemSeparator(
-    /// Toggle whether or not the separator should display vertically.
+    #[prop(optional)] children: Option<Children>,
+
+    /// Specify the orientation of the separator
+    /// Accepted values: `"vertical"` | `"horizontal"` (default)
     #[prop(optional, into)]
-    vertical: MaybeProp<bool>,
+    orientation: MaybeProp<String>,
 
     // GLOBAL ATTRIBUTES
     //
@@ -117,7 +121,7 @@ pub fn ItemSeparator(
             accesskey=move || accesskey.get()
             autocapitalize=move || autocapitalize.get()
             autofocus=move || autofocus.get()
-            // class=move || class.get()
+            class=move || class.get()
             contenteditable=move || contenteditable.get()
             dir=move || dir.get()
             draggable=move || draggable.get()
@@ -154,15 +158,20 @@ pub fn ItemSeparator(
 
     view! {
         <div
-            class=move || format!("singlestage-item-separator {}", class.get().unwrap_or_default())
-            data-orientation=match vertical.get().unwrap_or_default() {
-                false => "horizontal",
-                true => "vertical",
+            class=move || {
+                format!(
+                    "singlestage-separator singlestage-item-separator {} {}",
+                    match orientation.get().unwrap_or_default().as_str() {
+                        "vertical" => "singlestage-separator-vertical",
+                        _ => "singlestage-separator-horizontal",
+                    },
+                    class.get().unwrap_or_default(),
+                )
             }
-                .to_string()
 
             {..global_attrs_1}
             {..global_attrs_2}
         ></div>
+        {children.map(|c| c())}
     }
 }
