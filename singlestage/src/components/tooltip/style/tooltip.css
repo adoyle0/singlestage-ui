@@ -1,6 +1,11 @@
 @layer components {
   .singlestage-tooltip {
-    @apply inline-flex;
+    @apply inline-flex
+    w-fit;
+
+    &:has(> *.w-full) {
+      @apply w-full;
+    }
   }
 
   .singlestage-tooltip-content {

@@ -10,7 +10,8 @@
   }
 
   .singlestage-select {
-    @apply outline-none;
+    @apply outline-none
+    w-full;
 
     &:disabled,
     &[aria-disabled="true"] {
