@@ -110,6 +110,10 @@ pub fn ThemeProviderInner(
 #[component]
 pub fn ThemeProvider(
     children: Children,
+
+    /// Set the initial theme base Defaults to ThemeBase::Vega.
+    #[prop(optional, into)]
+    base: MaybeProp<ThemeBase::ThemeBase>,
     /// Set the initial light/dark mode behavior. Defaults to `auto`/`Mode::Auto`.
     ///
     /// Accepted values: `auto` | `dark` | `light` or a `Mode`
@@ -120,7 +124,7 @@ pub fn ThemeProvider(
     theme: MaybeProp<Theme::Theme>,
 ) -> impl IntoView {
     view! {
-        <ThemeProviderInner mode theme>
+        <ThemeProviderInner base mode theme>
             {children()}
         </ThemeProviderInner>
     }
@@ -130,6 +134,10 @@ pub fn ThemeProvider(
 #[island]
 pub fn ThemeProvider(
     children: Children,
+
+    /// Set the initial theme base Defaults to ThemeBase::Vega.
+    #[prop(optional, into)]
+    base: MaybeProp<ThemeBase::ThemeBase>,
     /// Set the initial light/dark mode behavior. Defaults to `auto`/`Mode::Auto`.
     ///
     /// Accepted values: `auto` | `dark` | `light` or a `Mode`
@@ -144,6 +152,7 @@ pub fn ThemeProvider(
     provide_meta_context();
     view! {
         <ThemeProviderInner
+            base=base.get_untracked().unwrap_or(ThemeBase::Vega)
             theme=theme.unwrap_or(Theme::Neutral)
             mode=mode.unwrap_or("auto".into())
         >
