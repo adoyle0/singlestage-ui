@@ -94,14 +94,30 @@
   .singlestage-field-orientation-responsive {
     @apply flex-col
     md:flex-row
-    w-full;
+    md:items-center;
 
-    * {
+    @media (width < 48rem) {
+      > * {
+        @apply w-full;
+      }
+    }
+
+    & > .sr-only {
       @apply w-auto;
     }
 
-    .singlestage-field-description {
-      @apply md:text-balance;
+    &:has(> .singlestage-field-content) {
+      @apply md:items-start;
+
+      & > .singlestage-checkbox,
+      .singlestage-radio {
+        @apply md:mt-px;
+      }
+    }
+
+    .singlestage-field-label,
+    .singlestage-field-title {
+      @apply md:flex-auto;
     }
   }
 
