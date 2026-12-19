@@ -351,7 +351,13 @@ pub fn Button(
     };
 
     #[cfg(not(feature = "popover"))]
-    let button_id: Option<String> = { Some(id.get_untracked()) };
+    let button_id: Option<String> = {
+        if id.get_untracked().is_empty() {
+            None
+        } else {
+            Some(id.get_untracked())
+        }
+    };
     #[cfg(feature = "popover")]
     let button_id: Option<String> = {
         let id = id.get_untracked();
@@ -553,7 +559,12 @@ pub fn Button(
                 }
             }
             commandfor={move || {
-                #[cfg(not(feature = "popover"))] return commandfor.get();
+                #[cfg(not(feature = "popover"))]
+                if commandfor.get().is_empty() {
+                    return None;
+                } else {
+                    return Some(commandfor.get())
+                };
                 #[cfg(feature = "popover")]
                 if let Some(trigger) = use_context::<TriggerContext>() {
                     match trigger.trigger_type {
@@ -601,7 +612,12 @@ pub fn Button(
                 }
             }
             popovertargetaction=move || {
-                #[cfg(not(feature = "popover"))] return popovertargetaction.get();
+                #[cfg(not(feature = "popover"))]
+                if popovertargetaction.get().is_empty() {
+                    return None;
+                } else {
+                    return Some(popovertargetaction.get())
+                };
                 #[cfg(feature = "popover")]
                 if let Some(trigger) = use_context::<TriggerContext>() {
                     match trigger.trigger_type {
