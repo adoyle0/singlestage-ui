@@ -67,7 +67,7 @@
       @apply w-full;
     }
 
-    & > .sr-only {
+    > .sr-only {
       @apply w-auto;
     }
   }
@@ -96,16 +96,6 @@
     md:flex-row
     md:items-center;
 
-    @media (width < 48rem) {
-      > * {
-        @apply w-full;
-      }
-    }
-
-    & > .sr-only {
-      @apply w-auto;
-    }
-
     &:has(> .singlestage-field-content) {
       @apply md:items-start;
 
@@ -115,8 +105,17 @@
       }
     }
 
-    .singlestage-field-label,
-    .singlestage-field-title {
+    > * {
+      @apply w-full
+      md:w-auto;
+    }
+
+    > .sr-only {
+      @apply w-auto;
+    }
+
+    > .singlestage-field-label,
+    > .singlestage-field-title {
       @apply md:flex-auto;
     }
   }
@@ -127,8 +126,6 @@
     w-full;
 
     &:has(> .singlestage-field-orientation-responsive) {
-      @apply md:items-center;
-
       &:has(> .singlestage-field-content) {
         @apply md:items-start;
 
@@ -138,7 +135,7 @@
         }
       }
 
-      > .singlestage-field-label {
+      .singlestage-field-label {
         @apply md:flex-auto;
       }
     }

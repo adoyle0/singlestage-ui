@@ -20,17 +20,14 @@ pub fn FieldResponsiveLayoutExample() -> impl IntoView {
                 </Field>
                 <FieldSeparator />
                 <Field orientation="responsive">
-                    <FieldContent>
+                    <FieldContent class="md:max-w-1/2">
                         <FieldLabel>"Message"</FieldLabel>
                         <FieldDescription>
                             "You can write your message here. Keep it short, preferably
                             under 100 characters."
                         </FieldDescription>
                     </FieldContent>
-                    <Textarea
-                        placeholder="Hello, world!"
-                        class="min-h-[100px] resize-none sm:min-w-[300px]"
-                    />
+                    <Textarea class="grow" placeholder="Hello, world!" />
                 </Field>
                 <FieldSeparator />
                 <Field orientation="responsive">
