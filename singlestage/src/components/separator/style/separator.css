@@ -1,0 +1,17 @@
+@layer components {
+  .singlestage-separator {
+    @apply bg-border
+    shrink-0;
+  }
+
+  .singlestage-separator-horizontal {
+    @apply h-px
+    mx-auto
+    w-full;
+  }
+
+  .singlestage-separator-vertical {
+    @apply my-auto
+    w-px;
+  }
+}

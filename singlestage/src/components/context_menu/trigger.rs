@@ -1,4 +1,4 @@
-use crate::ContextMenuContext;
+use crate::{ContextMenuContext, primitives::*};
 use leptos::prelude::*;
 
 /// Defines the area where the context menu can be triggered.
@@ -105,8 +105,6 @@ pub fn ContextMenuTrigger(
     #[prop(optional, into)]
     translate: MaybeProp<String>,
 ) -> impl IntoView {
-    let menu = expect_context::<ContextMenuContext>();
-
     let global_attrs_1 = view! {
         <{..}
             accesskey=move || accesskey.get()
@@ -145,30 +143,21 @@ pub fn ContextMenuTrigger(
         />
     };
 
+    let context_menu = expect_context::<ContextMenuContext>();
+    let menu = expect_context::<PopoverContext>();
+
     view! {
         <div
             on:contextmenu=move |ev| {
                 ev.prevent_default();
-                menu.x.set(ev.x());
-                menu.y.set(ev.y());
-                if let Some(menu) = menu.menu_ref.get_untracked()
-                    && let Some(menu) = menu.get_untracked() {
-                        let _ = menu.show_popover();
-                    }
+                context_menu.x.set(ev.x());
+                context_menu.y.set(ev.y());
+                menu.open.set(true);
             }
-            on:mousedown=move |_ev| {
-                if let Some(menu) = menu.menu_ref.get_untracked()
-                    && let Some(menu) = menu.get_untracked() {
-                        let _ = menu.hide_popover();
-                    }
+            on:click=move |_ev| {
+                menu.open.set(false);
             }
-            on:mouseup=move |ev| {
-                if ev.button() == 2
-                    && let Some(menu) = menu.menu_ref.get_untracked()
-                        && let Some(menu) = menu.get_untracked() {
-                            let _ = menu.show_popover();
-                        }
-            }
+
             {..global_attrs_1}
             {..global_attrs_2}
         >
