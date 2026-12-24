@@ -8,10 +8,9 @@ pub use components::*;
 pub use reactive::*;
 pub(crate) mod primitives;
 
-#[cfg(feature = "macro")]
 extern crate singlestage_macro;
-#[cfg(feature = "macro")]
-pub use singlestage_macro::*;
+#[cfg(feature = "icon")]
+pub use singlestage_macro::icon;
 
 #[allow(unused)]
 use std::include_str;
