@@ -17,6 +17,7 @@ pub fn DropdownMenuCheckboxGroup(
     /// Set or update the invalid state of the checkbox group.
     #[prop(optional, into)]
     invalid: Reactive<bool>,
+    #[prop(optional, into)] name: MaybeProp<String>,
     /// Reactive signal coupled to the current selected value of the checkbox group.
     #[prop(optional, into)]
     value: Reactive<Vec<String>>,
@@ -28,6 +29,7 @@ pub fn DropdownMenuCheckboxGroup(
             class
             disabled
             invalid
+            name
             value
 
             {..fieldset_attrs}

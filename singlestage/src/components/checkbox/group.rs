@@ -16,6 +16,7 @@ pub fn CheckboxGroup(
     value: Reactive<Vec<String>>,
 
     #[prop(optional, into)] class: MaybeProp<String>,
+    #[prop(optional, into)] name: MaybeProp<String>,
 ) -> impl IntoView {
     view! {
         <CheckboxGroupPrimitive
@@ -23,6 +24,7 @@ pub fn CheckboxGroup(
 
             class
             invalid
+            name
             value
 
             {..fieldset_attrs}

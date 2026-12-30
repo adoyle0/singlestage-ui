@@ -20,6 +20,7 @@ pub fn ContextMenuRadioGroup(
     /// Renders the group with invalid styling.
     #[prop(optional, into)]
     invalid: Reactive<bool>,
+    #[prop(optional, into)] name: MaybeProp<String>,
     /// Reactive signal coupled to the current selected value of the radio group.
     #[prop(optional, into)]
     value: Reactive<String>,
@@ -32,6 +33,7 @@ pub fn ContextMenuRadioGroup(
             default
             disabled
             invalid
+            name
             value
 
             {..fieldset_attrs}

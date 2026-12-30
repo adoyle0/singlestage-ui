@@ -20,6 +20,7 @@ pub fn RadioGroup(
     /// A reactive signal that toggles whether all the children Radios appear invalid or not.
     #[prop(optional, into)]
     invalid: Reactive<bool>,
+    #[prop(optional, into)] name: MaybeProp<String>,
     /// A reactive value coupled to the currently selected Radio's value.
     #[prop(optional, into)]
     value: Reactive<String>,
@@ -32,6 +33,7 @@ pub fn RadioGroup(
             default
             disabled
             invalid
+            name
             value
 
             {..fieldset_attrs}
