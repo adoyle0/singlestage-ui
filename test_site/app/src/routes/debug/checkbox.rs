@@ -17,6 +17,7 @@ pub fn DebugCheckbox() -> impl IntoView {
                 button and the checkbox"
             </li>
             <li>"Disabled state should not flicker on load or reload"</li>
+            <li>"Checkboxes inside named CheckboxGroups should all be named '{group_name}[]'"</li>
         </ul>
 
         <ul class="text-(--muted-foreground)">
@@ -39,13 +40,13 @@ pub fn DebugCheckbox() -> impl IntoView {
         </Button>
 
         <p>{move || value.get()}</p>
-        <CheckboxGroup disabled invalid value>
+        <CheckboxGroup name="hello" disabled invalid value>
             <legend>"Group"</legend>
             <Checkbox value="one">"One"</Checkbox>
             <Checkbox value="two">"Two"</Checkbox>
             <Checkbox value="three">"Three"</Checkbox>
         </CheckboxGroup>
-        <CheckboxGroup disabled invalid value>
+        <CheckboxGroup name="hello1" disabled invalid value>
             <legend>"Group"</legend>
             <Switch value="one">"One"</Switch>
             <Switch value="two">"Two"</Switch>

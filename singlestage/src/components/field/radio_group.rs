@@ -177,7 +177,6 @@ pub fn FieldRadioGroup(
             aria_invalid=move || { if invalid.get() { Some("true") } else { None } }
             disabled=move || disabled.get()
             form=move || form.get()
-            name=move || name.get()
         />
     };
 
@@ -188,6 +187,7 @@ pub fn FieldRadioGroup(
             class
             default
             invalid
+            name
             value
 
             {..global_attrs_1}

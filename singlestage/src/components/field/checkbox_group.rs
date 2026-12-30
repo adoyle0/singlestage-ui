@@ -174,7 +174,6 @@ pub fn FieldCheckboxGroup(
             aria_invalid=move || { if invalid.get() { Some("true") } else { None } }
             disabled=move || disabled.get()
             form=move || form.get()
-            name=move || name.get()
         />
     };
 
@@ -184,6 +183,7 @@ pub fn FieldCheckboxGroup(
 
             class
             invalid
+            name
             value
 
             {..global_attrs_1}
