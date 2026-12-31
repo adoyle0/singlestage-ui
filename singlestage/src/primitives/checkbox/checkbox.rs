@@ -27,44 +27,18 @@ pub fn CheckboxPrimitive(
 
     #[prop(optional)] children: Option<Children>,
 
-    /// Whether the input is invalid
-    #[prop(optional, into)]
-    mut invalid: Reactive<bool>,
-    /// Set the size to render the Switch
-    #[allow(unused)]
-    #[prop(optional, into)]
-    size: MaybeProp<String>,
-
-    /// Reactive signal coupled to the checkbox's checked value.
-    #[prop(optional, into)]
-    checked: Reactive<bool>,
-    /// Associate this element with a form element that may not be its parent by its `id`.
-    #[prop(optional, into)]
-    form: MaybeProp<String>,
-    /// Name of this element. Submitted with the form as part of a name/value pair.
-    #[prop(optional, into)]
-    name: MaybeProp<String>,
-    /// Toggle whether or not the user can modify the value of this element.
-    #[prop(optional, into)]
-    readonly: MaybeProp<bool>,
-    /// Toggle whether or not this element requires a value for form submission.
-    #[allow(unused)]
-    #[prop(optional, into)]
-    mut required: Reactive<bool>,
-    /// Whether the form control is disabled
-    #[prop(optional, into)]
-    mut disabled: Reactive<bool>,
-    /// The value of the control. When specified in the HTML, corresponds to the initial value
-    #[prop(optional, into)]
-    value: MaybeProp<String>,
-
-    /// A reactive reference to a DOM node that can be used with the node_ref attribute.
-    #[prop(into)]
-    node_ref: MaybeProp<NodeRef<leptos::html::Input>>,
-    #[prop(optional, into)] class: MaybeProp<String>,
-    /// The `id` global attribute defines a unique identifier (ID) which must be unique in the whole document.
-    #[prop(optional, into)]
-    id: MaybeProp<String>,
+    #[prop(into)] checked: Reactive<bool>,
+    #[prop(into)] class: MaybeProp<String>,
+    #[prop(into)] form: MaybeProp<String>,
+    #[prop(into)] id: MaybeProp<String>,
+    #[prop(into)] mut disabled: Reactive<bool>,
+    #[prop(into)] mut invalid: Reactive<bool>,
+    #[prop(into)] mut required: Reactive<bool>,
+    #[prop(into)] name: MaybeProp<String>,
+    #[prop(into)] node_ref: MaybeProp<NodeRef<leptos::html::Input>>,
+    #[prop(into)] readonly: MaybeProp<bool>,
+    #[prop(into)] size: MaybeProp<String>,
+    #[prop(into)] value: MaybeProp<String>,
 ) -> impl IntoView {
     let input_ref = {
         if let Some(node_ref) = node_ref.get_untracked() {
@@ -336,9 +310,9 @@ pub fn CheckboxPrimitive(
             return view! {
                 <input
 
+                    {..input_attrs}
                     {..global_attrs_1}
                     {..global_attrs_2}
-                    {..input_attrs}
                 />
                 <LabelPrimitive
                     primitive_type=LabelPrimitiveType::FieldLabel

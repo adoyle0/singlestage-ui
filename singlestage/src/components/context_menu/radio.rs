@@ -39,6 +39,7 @@ pub fn ContextMenuRadioItem(
         <MenuItemPrimitive
             primitive_type=MenuItemPrimitiveType::Radio
 
+            as_child=false
             checked
             class
             disabled

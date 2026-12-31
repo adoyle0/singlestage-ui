@@ -39,6 +39,7 @@ pub fn ContextMenuCheckboxItem(
         <MenuItemPrimitive
             primitive_type=MenuItemPrimitiveType::Checkbox
 
+            as_child=false
             checked
             class
             disabled

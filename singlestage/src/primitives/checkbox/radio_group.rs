@@ -26,22 +26,12 @@ pub fn RadioGroupPrimitive(
 
     children: Children,
 
-    /// Set or update the default value.
-    #[prop(optional, into)]
-    default: MaybeProp<String>,
-    /// Toggle whether or not the input is disabled.
-    #[prop(optional, into)]
-    disabled: Reactive<bool>,
-    /// Set or update the invalid state of the radio group.
-    #[prop(optional, into)]
-    invalid: Reactive<bool>,
-    /// Reactive signal coupled to the current selected value of the radio group.
-    #[prop(optional, into)]
-    value: Reactive<String>,
-
-    /// Adds a CSS class to an element.
-    #[prop(optional, into)]
-    class: MaybeProp<String>,
+    #[prop(into)] class: MaybeProp<String>,
+    #[prop(into)] default: MaybeProp<String>,
+    #[prop(into)] disabled: Reactive<bool>,
+    #[prop(into)] invalid: Reactive<bool>,
+    #[prop(into)] name: MaybeProp<String>,
+    #[prop(into)] value: Reactive<String>,
 ) -> impl IntoView {
     if let Some(default) = default.get_untracked() {
         value.set(default)
@@ -74,9 +64,9 @@ pub fn RadioGroupPrimitive(
             }
             disabled=move || disabled.get()
 
+            {..fieldset_attrs}
             {..global_attrs_1}
             {..global_attrs_2}
-            {..fieldset_attrs}
         >
             <Provider value=context>{children()}</Provider>
         </fieldset>

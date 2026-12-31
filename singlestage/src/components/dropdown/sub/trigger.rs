@@ -8,6 +8,9 @@ use singlestage_macro::attrs;
 pub fn DropdownMenuSubTrigger(
     children: Children,
 
+    /// This component will render without styling
+    #[prop(optional, into)]
+    as_child: MaybeProp<bool>,
     /// Adds a CSS class to an element.
     #[prop(optional, into)]
     class: MaybeProp<String>,
@@ -30,8 +33,10 @@ pub fn DropdownMenuSubTrigger(
         <MenuItemPrimitive
             primitive_type=MenuItemPrimitiveType::SubTrigger
 
+            as_child
             class
             disabled
+            dismiss=false
             id
             inset
             variant

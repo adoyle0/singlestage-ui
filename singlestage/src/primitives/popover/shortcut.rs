@@ -6,7 +6,7 @@ use singlestage_macro::attrs;
 pub fn MenuShortcutPrimitive(
     children: Children,
 
-    #[prop(optional, into)] class: MaybeProp<String>,
+    #[prop(into)] class: MaybeProp<String>,
 ) -> impl IntoView {
     view! {
         <span

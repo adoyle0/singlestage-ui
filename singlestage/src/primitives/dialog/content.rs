@@ -6,26 +6,15 @@ use leptos::{context::Provider, prelude::*};
 use singlestage_macro::attrs;
 
 #[attrs(global)]
-/// Contains content to be rendered in the main body of the dialog.
 #[component]
 pub fn DialogContentPrimitive(
     children: Children,
 
-    #[prop(optional, into)] alert: bool,
-
-    /// Toggles whether or not a close button should appear in the top right corner of the dialog.
-    ///
-    /// Defaults to `true` for `Dialog` and `false` for `AlertDialog`
-    #[prop(optional, into)]
-    close_button: MaybeProp<bool>,
-    /// Set the size of dialog to render.
-    ///
-    /// Accepted values are "sm"
-    #[prop(optional, into)]
-    size: MaybeProp<String>,
-
-    #[prop(optional, into)] class: MaybeProp<String>,
-    #[prop(optional, into)] id: MaybeProp<String>,
+    #[prop(into)] alert: bool,
+    #[prop(into)] class: MaybeProp<String>,
+    #[prop(into)] close_button: MaybeProp<bool>,
+    #[prop(into)] id: MaybeProp<String>,
+    #[prop(optional, into)] size: MaybeProp<String>,
 ) -> impl IntoView {
     let dialog_context = expect_context::<PopoverContext>();
     let dialog_ref = NodeRef::<leptos::html::Dialog>::new();

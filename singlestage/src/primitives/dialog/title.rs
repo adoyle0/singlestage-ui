@@ -3,14 +3,11 @@ use leptos::prelude::*;
 use singlestage_macro::attrs;
 
 #[attrs(global)]
-/// A title describing dialog content.
 #[component]
 pub fn DialogTitlePrimitive(
     children: Children,
 
-    /// Adds a CSS class to an element.
-    #[prop(optional, into)]
-    class: MaybeProp<String>,
+    #[prop(optional, into)] class: MaybeProp<String>,
 ) -> impl IntoView {
     let dialog = expect_context::<PopoverContext>();
 

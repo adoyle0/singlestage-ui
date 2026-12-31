@@ -16,12 +16,16 @@ pub fn DialogContent(
     /// Defaults to `true` for `Dialog` and `false` for `AlertDialog`
     #[prop(optional, into)]
     close_button: MaybeProp<bool>,
+    /// Set the id of this element.
+    #[prop(optional, into)]
+    id: MaybeProp<String>,
 ) -> impl IntoView {
     view! {
         <DialogContentPrimitive
             alert=false
             class
             close_button
+            id
 
             {..global_attrs_1}
             {..global_attrs_2}

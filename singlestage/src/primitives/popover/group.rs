@@ -3,14 +3,11 @@ use leptos::{context::Provider, prelude::*};
 use singlestage_macro::attrs;
 
 #[attrs(global)]
-/// Contains multiple items.
 #[component]
 pub fn MenuGroupPrimitive(
     children: Children,
 
-    /// Adds a CSS class to an element.
-    #[prop(optional, into)]
-    class: MaybeProp<String>,
+    #[prop(into)] class: MaybeProp<String>,
 ) -> impl IntoView {
     let heading_id = RwSignal::new("".to_string());
 

@@ -19,21 +19,10 @@ pub fn MenuContentPrimitive(
 
     children: Children,
 
-    /// Set how to align the popover
-    ///
-    /// Accepted values: "start" | "center" | "end"
-    /// Default is "start"
-    #[prop(optional, into)]
-    align: MaybeProp<String>,
-    /// Set which side the popover opens relative to the trigger
-    ///
-    /// Accepted values: "top" | "right" | "bottom" | "left"
-    /// Default is "bottom"
-    #[prop(optional, into)]
-    side: MaybeProp<String>,
-
-    #[prop(optional, into)] class: MaybeProp<String>,
-    #[prop(optional, into)] id: MaybeProp<String>,
+    #[prop(into)] align: MaybeProp<String>,
+    #[prop(into)] class: MaybeProp<String>,
+    #[prop(into)] id: MaybeProp<String>,
+    #[prop(into)] side: MaybeProp<String>,
 ) -> impl IntoView {
     let menu = expect_context::<PopoverContext>();
 

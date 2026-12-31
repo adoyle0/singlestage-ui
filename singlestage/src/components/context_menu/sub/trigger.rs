@@ -8,6 +8,9 @@ use singlestage_macro::attrs;
 pub fn ContextMenuSubTrigger(
     children: Children,
 
+    /// This component will render without styling
+    #[prop(optional, into)]
+    as_child: MaybeProp<bool>,
     /// Controls whether the item appears disabled and is clickable.
     #[prop(optional, into)]
     disabled: Reactive<bool>,
@@ -30,8 +33,10 @@ pub fn ContextMenuSubTrigger(
         <MenuItemPrimitive
             primitive_type=MenuItemPrimitiveType::SubTrigger
 
+            as_child
             class
             disabled
+            dismiss=false
             id
             inset
             variant

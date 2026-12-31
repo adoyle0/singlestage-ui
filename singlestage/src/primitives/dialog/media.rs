@@ -2,18 +2,12 @@ use leptos::prelude::*;
 use singlestage_macro::attrs;
 
 #[attrs(global)]
-/// Contains a media element such as an icon or image to render in the header of the dialog.
 #[component]
 pub fn DialogMediaPrimitive(
     children: Children,
 
-    /// The display variant of the media element such as "destructive".
-    #[prop(optional, into)]
-    variant: MaybeProp<String>,
-
-    /// Adds a CSS class to an element.
-    #[prop(optional, into)]
-    class: MaybeProp<String>,
+    #[prop(into)] class: MaybeProp<String>,
+    #[prop(into)] variant: MaybeProp<String>,
 ) -> impl IntoView {
     view! {
         <div

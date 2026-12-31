@@ -8,21 +8,26 @@ use singlestage_macro::attrs;
 pub fn CheckboxGroup(
     children: Children,
 
+    /// Adds a CSS class to an element.
+    #[prop(optional, into)]
+    class: MaybeProp<String>,
+    /// Set or update the disabled state of the checkbox group.
+    #[prop(optional, into)]
+    disabled: Reactive<bool>,
     /// Set or update the invalid state of the checkbox group.
     #[prop(optional, into)]
     invalid: Reactive<bool>,
+    #[prop(optional, into)] name: MaybeProp<String>,
     /// Reactive signal coupled to the current selected value of the checkbox group.
     #[prop(optional, into)]
     value: Reactive<Vec<String>>,
-
-    #[prop(optional, into)] class: MaybeProp<String>,
-    #[prop(optional, into)] name: MaybeProp<String>,
 ) -> impl IntoView {
     view! {
         <CheckboxGroupPrimitive
             primitive_type=CheckboxGroupPrimitiveType::Normal
 
             class
+            disabled
             invalid
             name
             value

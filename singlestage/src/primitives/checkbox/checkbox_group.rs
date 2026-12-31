@@ -26,18 +26,11 @@ pub fn CheckboxGroupPrimitive(
 
     children: Children,
 
-    /// Adds a CSS class to an element.
-    #[prop(optional, into)]
-    class: MaybeProp<String>,
-    /// Set or update the disabled state of the checkbox group.
-    #[prop(optional, into)]
-    disabled: Reactive<bool>,
-    /// Set or update the invalid state of the checkbox group.
-    #[prop(optional, into)]
-    invalid: Reactive<bool>,
-    /// Reactive signal coupled to the current selected value of the checkbox group.
-    #[prop(optional, into)]
-    value: Reactive<Vec<String>>,
+    #[prop(into)] class: MaybeProp<String>,
+    #[prop(into)] disabled: Reactive<bool>,
+    #[prop(into)] invalid: Reactive<bool>,
+    #[prop(into)] name: MaybeProp<String>,
+    #[prop(into)] value: Reactive<Vec<String>>,
 ) -> impl IntoView {
     let context = CheckboxGroupContext {
         disabled,

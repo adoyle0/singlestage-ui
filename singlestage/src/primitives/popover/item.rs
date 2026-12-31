@@ -27,30 +27,15 @@ pub fn MenuItemPrimitive(
 
     children: Children,
 
+    #[prop(into)] as_child: MaybeProp<bool>,
     #[prop(optional, into)] checked: Reactive<bool>,
-    #[prop(optional, into)] class: MaybeProp<String>,
-    #[prop(optional, into)] id: MaybeProp<String>,
-
-    /// This component will render without styling
-    #[prop(optional, into)]
-    as_child: MaybeProp<bool>,
-    /// Controls whether the item appears disabled and is clickable.
-    #[prop(optional, into)]
-    disabled: Reactive<bool>,
-    /// Toggle whether clicking this item dismisses its parent menu
-    #[prop(optional, into, default = Reactive::from(true))]
-    dismiss: Reactive<bool>,
-    /// Set whether or not this element should display inset from its normal position.
-    #[prop(optional, into)]
-    inset: MaybeProp<bool>,
-    /// The value of the control. When specified in the HTML, corresponds to the initial value
-    #[prop(optional, into)]
-    value: MaybeProp<String>,
-    /// Set the display variant of the item.
-    ///
-    /// Accepted values: "destructive"
-    #[prop(optional, into)]
-    variant: MaybeProp<String>,
+    #[prop(into)] class: MaybeProp<String>,
+    #[prop(into)] disabled: Reactive<bool>,
+    #[prop(into)] dismiss: Reactive<bool>,
+    #[prop(into)] id: MaybeProp<String>,
+    #[prop(into)] inset: MaybeProp<bool>,
+    #[prop(optional, into)] value: MaybeProp<String>,
+    #[prop(into)] variant: MaybeProp<String>,
 ) -> impl IntoView {
     let menu = expect_context::<PopoverContext>();
 

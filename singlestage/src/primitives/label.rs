@@ -25,23 +25,15 @@ pub fn LabelPrimitive(
     primitive_type: LabelPrimitiveType,
 
     children: Children,
-    #[prop(optional, into)] class: MaybeProp<String>,
-    #[prop(optional, into)] id: MaybeProp<String>,
 
-    /// Whether the element renders as disabled
-    #[prop(into)]
-    disabled: Reactive<bool>,
-    /// Set whether or not this element should display inset from its normal position.
-    /// (For use in popover menus)
-    #[allow(unused)]
-    #[prop(optional, into)]
-    inset: MaybeProp<bool>,
-    /// Whether the element renders as invalid
-    #[prop(into)]
-    invalid: Reactive<bool>,
-    /// The id of the labeled element if it's not a child
-    #[prop(into)]
-    label_for: MaybeProp<String>,
+    // this has to be optional for some reason or we get some bs compile error that i'm not
+    // debugging right now
+    #[prop(optional, into)] class: MaybeProp<String>,
+    #[prop(into)] disabled: Reactive<bool>,
+    #[prop(into)] id: MaybeProp<String>,
+    #[prop(optional, into)] inset: MaybeProp<bool>,
+    #[prop(into)] invalid: Reactive<bool>,
+    #[prop(into)] label_for: MaybeProp<String>,
 ) -> impl IntoView {
     view! {
         <label
@@ -71,7 +63,6 @@ pub fn LabelPrimitive(
                 }
                 return None;
             }
-
             class=move || {
                 format!(
                     "{} {}",
@@ -96,7 +87,6 @@ pub fn LabelPrimitive(
                     class.get().unwrap_or_default(),
                 )
             }
-
             for=move || {
                 match primitive_type {
                     #[cfg(feature = "field")]
@@ -110,7 +100,6 @@ pub fn LabelPrimitive(
                     _ => label_for.get(),
                 }
             }
-
             id={match primitive_type {
                 #[cfg(feature = "popover")]
                 LabelPrimitiveType::MenuLabel => {
