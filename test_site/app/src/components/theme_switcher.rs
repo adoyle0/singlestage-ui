@@ -6,7 +6,7 @@ fn SelectBase(base: RwSignal<String>) -> impl IntoView {
     view! {
         <Tooltip>
             <TooltipTrigger>
-                <Select value=base todo_name_me_size="sm">
+                <Select value=base render_size="sm">
                     <SelectOption value="luma">"Luma"</SelectOption>
                     <SelectOption value="lyra">"Lyra"</SelectOption>
                     <SelectOption value="maia">"Maia"</SelectOption>
@@ -102,7 +102,7 @@ fn SelectTheme(selected_theme: RwSignal<String>) -> impl IntoView {
     view! {
         <Tooltip>
             <TooltipTrigger>
-                <Select value=selected_theme todo_name_me_size="sm">
+                <Select value=selected_theme render_size="sm">
                     <SelectOptGroup label="Colors">
                         <SelectOption value="neutral">"Neutral"</SelectOption>
                         <SelectOption value="amber">"Amber"</SelectOption>

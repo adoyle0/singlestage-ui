@@ -11,5 +11,9 @@ pub fn ContextMenuSub(
     #[prop(optional, into)]
     open: Reactive<bool>,
 ) -> impl IntoView {
-    view! { <MenuSubPrimitive open>{children()}</MenuSubPrimitive> }
+    view! {
+        <MenuSubPrimitive modal=false open>
+            {children()}
+        </MenuSubPrimitive>
+    }
 }

@@ -18,6 +18,7 @@ proc-macro = true
 [dependencies]
 quote = { workspace = true }
 syn = { workspace = true }
+proc-macro2.workspace = true
 
 [dev-dependencies]
 icondata = { workspace = true }

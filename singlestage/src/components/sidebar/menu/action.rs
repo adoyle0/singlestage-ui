@@ -1,10 +1,15 @@
 use crate::Button;
 use leptos::prelude::*;
+use singlestage_macro::attrs;
 
+#[attrs(global)]
 #[component]
 pub fn SidebarMenuAction(
     children: Children,
-    #[prop(optional, into)] class: MaybeProp<String>,
+
+    /// Adds a CSS class to an element.
+    #[prop(optional, into)]
+    class: MaybeProp<String>,
     #[prop(optional, into)] show_on_hover: MaybeProp<bool>,
 ) -> impl IntoView {
     view! {
@@ -18,6 +23,9 @@ pub fn SidebarMenuAction(
                 },
                 class.get().unwrap_or_default(),
             )
+
+            {..global_attrs_1}
+            {..global_attrs_2}
         >
             {children()}
         </Button>

@@ -1,5 +1,6 @@
 use proc_macro::TokenStream;
 
+mod attrs;
 mod icon;
 
 /// The icon macro for working with icondata icons.
@@ -44,4 +45,9 @@ mod icon;
 #[proc_macro]
 pub fn icon(input: TokenStream) -> TokenStream {
     icon::icon(input)
+}
+
+#[proc_macro_attribute]
+pub fn attrs(attr: TokenStream, item: TokenStream) -> TokenStream {
+    attrs::attrs(attr, item)
 }
