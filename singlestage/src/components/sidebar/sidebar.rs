@@ -1,243 +1,139 @@
 use super::*;
+use crate::{
+    Reactive, Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, primitives::*,
+};
 use leptos::prelude::*;
+use singlestage_macro::attrs;
 
-/// The sidebar container.
+#[attrs(global)]
+/// The main collapsible sidebar panel.
 #[component]
 pub fn Sidebar(
-    children: Children,
+    children: ChildrenFn,
 
-    // GLOBAL ATTRIBUTES
-    //
-    /// A space separated list of keys to focus this element. The first key available on the user's
-    /// keyboard layout is used.
-    #[prop(optional, into)]
-    accesskey: MaybeProp<String>,
-    /// Sets whether the input value should be capitalized and how. If a parent `<form>` has
-    /// `autocapitalize` rules set, it will override any rules set here.
-    ///
-    /// Accepted values: "none" or "off" | "sentences" or "on" | "words" | "characters".
-    #[prop(optional, into)]
-    autocapitalize: MaybeProp<String>,
-    /// Grabs focus once the page has finished loading. Only one element on the page can be focused
-    /// at a time.
-    #[prop(optional, into)]
-    autofocus: MaybeProp<bool>,
-    /// Apply classes to the element.
+    /// Adds a CSS class to an element.
     #[prop(optional, into)]
     class: MaybeProp<String>,
-    /// Allows client-side editing of the element by the user.
+    /// Set how the sidebar should collapse.
     ///
-    /// Accepted values: "true" | "false" | "plaintext-only"
+    /// Accepted values: "offcanvas" (default) | "icon" | "none"
     #[prop(optional, into)]
-    contenteditable: MaybeProp<String>,
-    /// Indicate directionality of the element's text.
-    ///
-    /// Accepted values: "ltr" | "rtl" | "auto"
-    #[prop(optional, into)]
-    dir: MaybeProp<String>,
-    /// Toggle whether the element can be dragged.
-    #[prop(optional, into)]
-    draggable: MaybeProp<bool>,
-    /// Modifies the appearance of the enter key on virtual keyboards.
-    #[prop(optional, into)]
-    enterkeyhint: MaybeProp<String>,
-    /// Expose elements in the shadow DOM to be manipulated by the DOM.
-    #[prop(optional, into)]
-    exportparts: MaybeProp<String>,
-    /// Controls hidden status of the element.
-    #[prop(optional, into)]
-    hidden: MaybeProp<String>,
-    /// Set the id of this element.
+    collapsible: MaybeProp<String>,
+    /// The `id` global attribute defines a unique identifier (ID) which must be unique in the whole document.
     #[prop(optional, into)]
     id: MaybeProp<String>,
-    /// Toggle if the browser reacts to input events from this element.
-    #[prop(optional, into)]
-    inert: MaybeProp<bool>,
-    /// Hints to the browser of what type of virtual keyboard to display when editing this element
-    /// or its children.
-    #[prop(optional, into)]
-    inputmode: MaybeProp<String>,
-    /// Used to render a standard element as a custom element.
-    #[prop(optional, into)]
-    is: MaybeProp<String>,
-    /// Unique global identifier of an item.
-    #[prop(optional, into)]
-    itemid: MaybeProp<String>,
-    /// Used to add properties to an item.
-    #[prop(optional, into)]
-    itemprop: MaybeProp<String>,
-    /// Used to associate an item with a related non-parent element that's using `itemscope`.
-    #[prop(optional, into)]
-    itemref: MaybeProp<String>,
-    /// Used to declare that children elements are related to a particular item.
-    #[prop(optional, into)]
-    itemscope: MaybeProp<String>,
-    /// URL of data used to define `itemprops`.
-    #[prop(optional, into)]
-    itemtype: MaybeProp<String>,
-    /// Defines the language of an element.
-    #[prop(optional, into)]
-    lang: MaybeProp<String>,
-    /// Cryptographic "number used once".
-    #[prop(optional, into)]
-    nonce: MaybeProp<String>,
-    /// List of the part names of the element.
-    #[prop(optional, into)]
-    part: MaybeProp<String>,
-    /// Designate an element as a popover element.
-    #[prop(optional, into)]
-    popover: MaybeProp<String>,
-    /// Define the semantic meaning of content.
-    #[prop(optional, into)]
-    role: MaybeProp<String>,
-    /// Assigns a slot to an element.
-    #[prop(optional, into)]
-    slot: MaybeProp<String>,
-    /// Toggle spellcheck for this input.
+    /// Set which variant of sidebar to render.
     ///
-    /// Accepted values: "default" | "true" | "false".
+    /// Accepted values: "sidebar" (default) | "floating" | "inset"
     #[prop(optional, into)]
-    spellcheck: MaybeProp<String>,
-    /// Define CSS to be applied to the element.
-    #[prop(optional, into)]
-    style: MaybeProp<String>,
-    /// Controls how an element behaves when a user navigates using the tab key.
-    #[prop(optional, into)]
-    tabindex: MaybeProp<usize>,
-    /// Describes the content of the element to screen readers.
-    #[prop(optional, into)]
-    title: MaybeProp<String>,
-    /// Defines localization behavior for the element.
-    #[prop(optional, into)]
-    translate: MaybeProp<String>,
+    variant: MaybeProp<String>,
 ) -> impl IntoView {
-    let sidebar = expect_context::<SidebarContext>();
+    let sidebar = expect_context::<PopoverContext>();
 
-    // Initialize on component load
-    let sidebar_ref = NodeRef::<leptos::html::Aside>::new();
-
-    // Close sidebar on screen resize if the screen becomes small.
-    // Like rotating a phone from landscape to portrait
-    let sidebar_close = sidebar.close_if_small_screen.clone();
-    window_event_listener(leptos::ev::resize, move |_| {
-        sidebar_close();
-    });
-
-    let sidebar_close = sidebar.close_if_small_screen.clone();
+    // client init
+    let initialized = RwSignal::new(false);
     Effect::new(move || {
-        sidebar_close();
+        sidebar.is_mobile.set(screen_is_small());
 
-        // CSS hides the sidebar until we tell it otherwise
-        // to avoid it appearing and then disappearing in a server render
-        // since the server can't predict the client's screen size.
-        // Now we tell it otherwise.
-        if let Some(writer) = sidebar_ref.write().as_ref() {
-            let _ = writer.set_attribute("data-sidebar-initialized", "");
+        if !sidebar.modal.get_untracked() {
+            sidebar.open.set(!sidebar.is_mobile.get_untracked());
+        }
+
+        initialized.set(true);
+    });
+
+    window_event_listener(leptos::ev::resize, move |_| {
+        let screen_is_small = screen_is_small();
+        let sidebar_is_mobile = sidebar.is_mobile.get_untracked();
+
+        // this should only run when breakpoint is hit
+        if sidebar_is_mobile != screen_is_small {
+            if screen_is_small && !sidebar.modal.get_untracked() {
+                sidebar.open.set(false);
+            }
+
+            sidebar.is_mobile.set(screen_is_small);
         }
     });
 
-    // Ideally we'd have an ev.stop_propagation() on the nav element
-    // but that breaks client-side navigation.
-    //
-    // So we'll do a bit of math to calculate if the click was over the nav area.
-    // If the screen is small and the click was off the bar, it closes.
-    // SidebarGroupContent and SidebarMenuContent fire their own close events.
-    //
-    // It's written out again instead of using the helpers to save a few calls
-    // and allow returning early cause I'm into that type of stuff.
-    let on_click = move |ev: MouseEvent| {
-        let screen_width = get_screen_width().unwrap_or(0.) as usize;
-        if screen_width == 0 {
-            return;
-        }
+    let children = StoredValue::new(children);
 
-        let font_size;
-        if let Some(size) = get_font_size() {
-            font_size = size;
+    let menu_id: Option<String> = if let Some(id) = id.get_untracked() {
+        sidebar.target_id.set(id.clone());
+        Some(id)
+    } else if collapsible.get_untracked().unwrap_or_default().as_str() != "none" {
+        if sidebar.target_id.get_untracked().is_empty() {
+            let uuid = uuid::Uuid::new_v4();
+            sidebar.target_id.set(uuid.to_string());
+            Some(uuid.to_string())
         } else {
-            font_size = DEFAULT_FONT_PX;
+            Some(sidebar.target_id.get_untracked())
         }
-
-        // Check if screen is small
-        let breakpoint = font_size * BREAKPOINT_REM;
-        if screen_width > breakpoint {
-            // Screen is large, bail
-            return;
-        }
-
-        // Check if click was on the bar
-        let click_x = ev.client_x() as usize;
-        let bar_width = SIDEBAR_MOBILE_WIDTH_REM * font_size;
-        match sidebar.side.get_untracked().as_str() {
-            "right" => {
-                if click_x < (screen_width - bar_width) {
-                    sidebar.hidden.set(true);
-                }
-            }
-            _ => {
-                if click_x > bar_width {
-                    sidebar.hidden.set(true);
-                }
-            }
-        }
+    } else {
+        None
     };
 
-    let global_attrs_1 = view! {
-        <{..}
-            accesskey=move || accesskey.get()
-            autocapitalize=move || autocapitalize.get()
-            autofocus=move || autofocus.get()
-            class=move || class.get()
-            contenteditable=move || contenteditable.get()
-            dir=move || dir.get()
-            draggable=move || draggable.get()
-            enterkeyhint=move || enterkeyhint.get()
-            exportparts=move || exportparts.get()
-            hidden=move || hidden.get()
-            id=move || id.get()
-            inert=move || inert.get()
-            inputmode=move || inputmode.get()
-            is=move || is.get()
-            itemid=move || itemid.get()
-        />
-    };
-
-    let global_attrs_2 = view! {
-        <{..}
-            itemprop=move || itemprop.get()
-            itemref=move || itemref.get()
-            itemscope=move || itemscope.get()
-            itemtype=move || itemtype.get()
-            lang=move || lang.get()
-            nonce=move || nonce.get()
-            part=move || part.get()
-            popover=move || popover.get()
-            role=move || role.get()
-            slot=move || slot.get()
-            spellcheck=move || spellcheck.get()
-            style=move || style.get()
-            tabindex=move || tabindex.get()
-            title=move || title.get()
-            translate=move || translate.get()
-        />
-    };
+    if collapsible.get().unwrap_or_default().as_str() == "none" {
+        return view! {
+            <div class=move || {
+                format!("singlestage-sidebar-collapsible-none {}", class.get().unwrap_or_default())
+            }>{children.read_value()()}</div>
+        }
+        .into_any();
+    }
 
     view! {
-        <aside
-            node_ref=sidebar_ref
-            class="singlestage-sidebar"
-            on:click=on_click
-            data-side=move || sidebar.side.get()
-            aria-hidden=move || sidebar.hidden.get().to_string()
+        <div
+            aria_expanded=move || {
+                match sidebar.open.get() {
+                    true => Some("true"),
+                    false => None,
+                }
+            }
+            class=move || {
+                format!(
+                    "singlestage-sidebar{}{} {} {}",
+                    if initialized.get() || sidebar.modal.get() { " initialized" } else { "" },
+                    if (sidebar.is_mobile.get() && !sidebar.modal.get()) || !sidebar.open.get() {
+                        match collapsible.get().unwrap_or_default().as_str() {
+                            "icon" => " singlestage-sidebar-collapsible-icon",
+                            _ => " singlestage-sidebar-collapsible-offcanvas",
+                        }
+                    } else {
+                        ""
+                    },
+                    match sidebar.side.get().as_str() {
+                        "right" => "singlestage-sidebar-side-right",
+                        _ => "singlestage-sidebar-side-left",
+                    },
+                    match variant.get().unwrap_or_default().as_str() {
+                        "floating" => "singlestage-sidebar-variant-floating",
+                        "inset" => "singlestage-sidebar-variant-inset",
+                        _ => "singlestage-sidebar-variant-sidebar",
+                    },
+                )
+            }
         >
-            <nav
-                aria-label="Sidebar navigation"
+            <div class=move || {
+                format!("singlestage-sidebar-inner {}", class.get().unwrap_or_default())
+            }>{children.read_value()()}</div>
+        </div>
 
-                {..global_attrs_1}
-                {..global_attrs_2}
+        <Show when=move || (sidebar.is_mobile.get() && !sidebar.modal.get()) || !initialized.get()>
+            <SheetContent
+                class="singlestage-sidebar-mobile"
+                id=menu_id.clone().unwrap_or_default()
+                side=sidebar.side
             >
-                {children()}
-            </nav>
-        </aside>
+                <SheetHeader class="sr-only">
+                    <SheetTitle>"Sidebar"</SheetTitle>
+                    <SheetDescription>"Displays the mobile sidebar."</SheetDescription>
+                </SheetHeader>
+                <div class=move || {
+                    format!("singlestage-sidebar-inner {}", class.get().unwrap_or_default())
+                }>{children.read_value()()}</div>
+            </SheetContent>
+        </Show>
     }
+    .into_any()
 }

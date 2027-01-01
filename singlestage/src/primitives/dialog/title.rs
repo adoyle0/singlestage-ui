@@ -1,0 +1,33 @@
+use crate::primitives::*;
+use leptos::prelude::*;
+use singlestage_macro::attrs;
+
+#[attrs(global)]
+#[component]
+pub fn DialogTitlePrimitive(
+    children: Children,
+
+    #[prop(optional, into)] class: MaybeProp<String>,
+) -> impl IntoView {
+    let dialog = expect_context::<PopoverContext>();
+
+    view! {
+        <h2
+            class=move || {
+                format!(
+                    "{} {}",
+                    match dialog.modal.get_untracked() {
+                        true => "singlestage-alert-dialog-title",
+                        false => "singlestage-dialog-title",
+                    },
+                    class.get().unwrap_or_default(),
+                )
+            }
+
+            {..global_attrs_1}
+            {..global_attrs_2}
+        >
+            {children()}
+        </h2>
+    }
+}

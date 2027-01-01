@@ -1,18 +1,16 @@
 mod content;
+mod description;
+mod header;
 mod popover;
-mod trigger;
+mod title;
 
 pub use content::*;
+pub use description::*;
+pub use header::*;
 pub use popover::*;
+pub use title::*;
+
+#[cfg(feature = "button")]
+mod trigger;
+#[cfg(feature = "button")]
 pub use trigger::*;
-
-use leptos::prelude::*;
-
-#[derive(Clone)]
-pub struct PopoverContext {
-    pub menu_id: RwSignal<String>,
-    pub trigger_id: RwSignal<String>,
-}
-
-#[derive(Clone)]
-pub struct PopoverTriggerContext {}

@@ -1,5 +1,4 @@
 use crate::Reactive;
-
 mod content;
 mod list;
 mod tabs;
@@ -11,6 +10,6 @@ pub use tabs::*;
 pub use trigger::*;
 
 #[derive(Clone)]
-pub struct TabsContext {
+pub(crate) struct TabsContext {
     value: Reactive<String>,
 }
