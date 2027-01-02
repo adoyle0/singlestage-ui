@@ -26,9 +26,7 @@ pub fn LabelPrimitive(
 
     children: Children,
 
-    // this has to be optional for some reason or we get some bs compile error that i'm not
-    // debugging right now
-    #[prop(optional, into)] class: MaybeProp<String>,
+    #[prop(into)] class: MaybeProp<String>,
     #[prop(into)] disabled: Reactive<bool>,
     #[prop(into)] id: MaybeProp<String>,
     #[prop(optional, into)] inset: MaybeProp<bool>,

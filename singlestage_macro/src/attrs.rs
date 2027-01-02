@@ -668,14 +668,28 @@ pub fn attrs(attr: TokenStream, item: TokenStream) -> TokenStream {
             }
         };
 
+        // get existing fn attrs
+        let pats: Vec<syn::Pat> = sig
+            .inputs
+            .clone()
+            .into_iter()
+            .filter_map(|arg| match arg {
+                syn::FnArg::Receiver(_) => None,
+                syn::FnArg::Typed(syn::PatType { pat, .. }) => Some(*pat),
+            })
+            .collect();
+
+        let idents: Vec<String> = pats
+            .iter()
+            .map(|pat| match pat {
+                syn::Pat::Ident(pat) => pat.ident.to_string(),
+                _ => "".to_string(),
+            })
+            .collect();
+
         for attr in attrs {
             // Skip if the prop is already defined
-            if sig
-                .inputs
-                .to_token_stream()
-                .to_string()
-                .contains(&format!("{} :", &attr.0))
-            {
+            if idents.contains(&attr.0.to_string()) {
                 continue;
             }
 
